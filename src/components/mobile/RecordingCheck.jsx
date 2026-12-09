@@ -45,7 +45,7 @@ export default function RecordingCheck({ engine, onAlert, onCritical }) {
     for (const segment of outcome.segments) analysis = engine.ingestChunk(segment.text).analysis;
     engine.endCallSession();
     const transcript = outcome.segments.map(segment => segment.text).join('\n');
-    const trigger = analysis?.action_tier > 0 ? findTriggerStatement(transcript) : '';
+    const trigger = analysis?.indicators?.length > 0 ? findTriggerStatement(transcript) : '';
     const checked = analysis
       ? { ...analysis, transcript_excerpt: transcript.slice(-400), trigger }
       : { action_tier: 0, indicators: [], transcript_excerpt: '' };

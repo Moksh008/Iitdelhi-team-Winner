@@ -140,11 +140,11 @@ try {
     await sleep(200);
     check('Clear empties message and result', (await js('document.querySelector("#message-input").value')) === '' && !(await exists('#check-result')));
   });
-  await step('weak signs → "not enough for an alert"', async () => {
+  await step('weak signs → low-risk report', async () => {
     await type('#message-input', 'I will go to the police station tomorrow');
     await click('#btn-check');
     await sleep(200);
-    check('weak signs → "not enough for an alert"', (await text()).includes('not enough for an alert'));
+    check('weak signs → low-risk report', (await text()).includes('Low risk: 1 warning sign found') && (await exists('#check-report')));
   });
   await step('critical word → alert pop-up', async () => {
     check('no pop-up for weak signs', !(await exists('#critical-popup')));

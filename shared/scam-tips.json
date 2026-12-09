@@ -1,0 +1,229 @@
+{
+  "note": "Scam of the week: one tip a week, rotating by week number, shown offline on the dashboard. Keep each tip to well-documented scam patterns and official advice (I4C / MHA, RBI, TRAI, DoT). Add tips at the end so the rotation for past weeks does not matter.",
+  "tips": [
+    {
+      "id": "digital_arrest",
+      "category": "digital_arrest",
+      "en": {
+        "title": "There is no such thing as a “digital arrest”",
+        "how": "A caller says they are from CBI, police, customs or narcotics. Your Aadhaar or a parcel is “linked to a crime”. They keep you on a video call for hours, tell you not to tell anyone, and ask for money to “clear your name”.",
+        "sign": "A video call with an “officer”, a fake police station behind them, and “don't tell your family”.",
+        "do": "Hang up. No agency arrests or questions anyone on a video call, and none asks you to transfer money. Report it on 1930 or cybercrime.gov.in."
+      },
+      "hi": {
+        "title": "“डिजिटल अरेस्ट” जैसी कोई चीज़ नहीं होती",
+        "how": "कॉल करने वाला खुद को सीबीआई, पुलिस, कस्टम या नारकोटिक्स का अफ़सर बताता है। कहता है आपका आधार या पार्सल किसी अपराध से जुड़ा है। घंटों वीडियो कॉल पर रखता है, किसी को न बताने को कहता है, और “नाम साफ़ करने” के लिए पैसे माँगता है।",
+        "sign": "वीडियो कॉल पर वर्दी वाला “अफ़सर”, पीछे नकली थाना, और “घरवालों को मत बताना”।",
+        "do": "फ़ोन काट दें। कोई भी एजेंसी वीडियो कॉल पर गिरफ़्तार या पूछताछ नहीं करती और न ही पैसे ट्रांसफ़र करवाती है। 1930 या cybercrime.gov.in पर शिकायत करें।"
+      }
+    },
+    {
+      "id": "otp",
+      "category": "kyc_or_account_block",
+      "en": {
+        "title": "Your OTP is only for you",
+        "how": "Someone calls as “bank staff”, “customer care” or a delivery agent and asks you to read out a code you just received “to cancel a transaction” or “to verify”.",
+        "sign": "Anyone asking for an OTP, UPI PIN, CVV or password — whoever they say they are.",
+        "do": "Never share it. Your bank never asks for an OTP or PIN on a call. Read the SMS: it says what the code is for."
+      },
+      "hi": {
+        "title": "ओटीपी सिर्फ़ आपके लिए है",
+        "how": "कोई “बैंक कर्मचारी”, “कस्टमर केयर” या डिलीवरी वाला बनकर फ़ोन करता है और “ट्रांज़ैक्शन रोकने” या “वेरिफ़ाई करने” के नाम पर अभी आया कोड पूछता है।",
+        "sign": "कोई भी ओटीपी, यूपीआई पिन, सीवीवी या पासवर्ड माँगे — चाहे वह खुद को कुछ भी बताए।",
+        "do": "कभी न बताएँ। बैंक कभी फ़ोन पर ओटीपी या पिन नहीं माँगता। एसएमएस पढ़ें: उसमें लिखा होता है कि कोड किस काम का है।"
+      }
+    },
+    {
+      "id": "upi_pin_to_receive",
+      "category": "prize_or_refund",
+      "en": {
+        "title": "You never enter a PIN to receive money",
+        "how": "A “buyer”, “refund team” or “prize office” sends a payment request or QR code and says “enter your PIN to receive the money”.",
+        "sign": "Any request, QR code or link that needs your UPI PIN for money to come in.",
+        "do": "Decline it. A UPI PIN is only needed when money leaves your account. To receive money you need to do nothing."
+      },
+      "hi": {
+        "title": "पैसे पाने के लिए कभी पिन नहीं डालना होता",
+        "how": "कोई “ख़रीदार”, “रिफ़ंड टीम” या “इनाम दफ़्तर” पेमेंट रिक्वेस्ट या क्यूआर कोड भेजकर कहता है “पैसे पाने के लिए पिन डालिए”।",
+        "sign": "कोई भी रिक्वेस्ट, क्यूआर कोड या लिंक जिसमें पैसे आने के लिए यूपीआई पिन माँगा जाए।",
+        "do": "रिक्वेस्ट ठुकरा दें। यूपीआई पिन सिर्फ़ तब लगता है जब पैसा आपके खाते से जाता है। पैसे पाने के लिए आपको कुछ नहीं करना होता।"
+      }
+    },
+    {
+      "id": "screen_share",
+      "category": "remote_access",
+      "en": {
+        "title": "Never install a screen-sharing app for a stranger",
+        "how": "A caller offers to fix a refund, KYC or a payment problem and asks you to install AnyDesk, TeamViewer, RustDesk or a “support” app, then read out its code.",
+        "sign": "“Install this app and tell me the number on the screen.”",
+        "do": "Don't install it. Whoever has that code can see your screen, OTPs and PIN. If you already did, turn off the internet and uninstall the app."
+      },
+      "hi": {
+        "title": "किसी अनजान के कहने पर स्क्रीन शेयर ऐप न डालें",
+        "how": "कॉलर रिफ़ंड, केवाईसी या पेमेंट की दिक्कत ठीक करने के नाम पर एनीडेस्क, टीमव्यूअर, रस्टडेस्क या कोई “सपोर्ट” ऐप डलवाता है और उसका कोड पूछता है।",
+        "sign": "“यह ऐप डाउनलोड कीजिए और स्क्रीन पर जो नंबर आए वो बताइए।”",
+        "do": "ऐप न डालें। जिसके पास वह कोड है वह आपकी स्क्रीन, ओटीपी और पिन देख सकता है। अगर डाल दिया है तो इंटरनेट बंद करें और ऐप हटा दें।"
+      }
+    },
+    {
+      "id": "family_emergency",
+      "category": "family_emergency",
+      "en": {
+        "title": "A relative in trouble? Call them back first",
+        "how": "A call or message from a “new number” says your son, daughter or friend has had an accident, is in hospital or is held by police, and money is needed right now.",
+        "sign": "A new number, panic, and pressure to pay before you can check.",
+        "do": "Hang up and call the person on the number you already have, or someone who is with them. Real hospitals don't demand UPI payments from strangers on the phone."
+      },
+      "hi": {
+        "title": "कोई अपना मुसीबत में है? पहले उसे ख़ुद फ़ोन करें",
+        "how": "किसी “नए नंबर” से कॉल या मैसेज आता है कि आपके बेटे, बेटी या दोस्त का एक्सीडेंट हुआ है, वह अस्पताल में है या पुलिस ने पकड़ा है, और अभी पैसे चाहिए।",
+        "sign": "नया नंबर, घबराहट, और जाँचने से पहले पैसे भेजने का दबाव।",
+        "do": "फ़ोन काटें और उस व्यक्ति को उसके पुराने नंबर पर, या उसके साथ वाले किसी को फ़ोन करें। असली अस्पताल फ़ोन पर अनजान लोगों से यूपीआई पेमेंट नहीं माँगते।"
+      }
+    },
+    {
+      "id": "task_job",
+      "category": "advance_fee",
+      "en": {
+        "title": "“Like videos, earn daily” is a trap",
+        "how": "A WhatsApp or Telegram message offers part-time work: like videos or rate products. The first tasks pay small amounts. Then you must “invest” or “recharge” to unlock bigger tasks, and the money never comes back.",
+        "sign": "A job you didn't apply for, small early payouts, then a deposit to continue.",
+        "do": "Stop at the first request for money. Real jobs never charge you to work. Report the number on cybercrime.gov.in."
+      },
+      "hi": {
+        "title": "“वीडियो लाइक करो, रोज़ कमाओ” एक जाल है",
+        "how": "व्हाट्सऐप या टेलीग्राम पर पार्ट टाइम काम का ऑफ़र आता है: वीडियो लाइक करना या प्रोडक्ट को रेटिंग देना। पहले छोटे पैसे मिलते हैं। फिर बड़े टास्क के लिए “निवेश” या “रिचार्ज” करना होता है, और पैसा कभी वापस नहीं आता।",
+        "sign": "ऐसी नौकरी जिसके लिए आपने आवेदन नहीं किया, शुरू में छोटी कमाई, फिर आगे बढ़ने के लिए जमा राशि।",
+        "do": "पैसे की पहली माँग पर ही रुक जाएँ। असली नौकरी में काम करने के लिए पैसे नहीं देने पड़ते। नंबर की शिकायत cybercrime.gov.in पर करें।"
+      }
+    },
+    {
+      "id": "electricity",
+      "category": "kyc_or_account_block",
+      "en": {
+        "title": "“Your electricity will be cut tonight”",
+        "how": "An SMS says your power will be disconnected tonight because the last bill was not updated, and gives a personal mobile number to call. The “officer” then asks for a small payment or a screen-sharing app.",
+        "sign": "A deadline tonight and a 10-digit mobile number instead of the official helpline.",
+        "do": "Check your bill in the official electricity board app or website, or call the number printed on your bill."
+      },
+      "hi": {
+        "title": "“आज रात आपकी बिजली काट दी जाएगी”",
+        "how": "एसएमएस आता है कि पिछला बिल अपडेट नहीं हुआ इसलिए आज रात बिजली कट जाएगी, और एक निजी मोबाइल नंबर दिया होता है। “अफ़सर” फिर थोड़ा भुगतान या स्क्रीन शेयर ऐप माँगता है।",
+        "sign": "आज रात की समय-सीमा, और सरकारी हेल्पलाइन की जगह 10 अंकों का मोबाइल नंबर।",
+        "do": "बिल की जानकारी बिजली विभाग के आधिकारिक ऐप या वेबसाइट पर देखें, या बिल पर छपे नंबर पर फ़ोन करें।"
+      }
+    },
+    {
+      "id": "fake_apk",
+      "category": "remote_access",
+      "en": {
+        "title": "Never install an app sent as a file",
+        "how": "A WhatsApp message sends “RTO challan.apk”, “Bank rewards.apk” or a “wedding invitation” file. Once installed, it reads your SMS and sends your OTPs to the scammer.",
+        "sign": "A file ending in .apk, or a request to allow “install unknown apps”.",
+        "do": "Don't open it. Install apps only from the Play Store. If you installed one, turn on airplane mode, uninstall it and call your bank."
+      },
+      "hi": {
+        "title": "फ़ाइल के रूप में भेजा गया ऐप कभी न डालें",
+        "how": "व्हाट्सऐप पर “आरटीओ चालान.apk”, “बैंक रिवॉर्ड.apk” या “शादी का निमंत्रण” जैसी फ़ाइल आती है। इंस्टॉल होते ही यह आपके एसएमएस पढ़कर ओटीपी स्कैमर को भेज देती है।",
+        "sign": ".apk पर ख़त्म होने वाली फ़ाइल, या “अनजान ऐप इंस्टॉल करने दें” की अनुमति माँगना।",
+        "do": "फ़ाइल न खोलें। ऐप सिर्फ़ प्ले स्टोर से डालें। अगर डाल दिया है तो एयरप्लेन मोड चालू करें, ऐप हटाएँ और अपने बैंक को फ़ोन करें।"
+      }
+    },
+    {
+      "id": "investment",
+      "category": "advance_fee",
+      "en": {
+        "title": "Guaranteed returns are not real",
+        "how": "A “trading expert” group promises 20–30% returns, shows screenshots of profits and asks you to invest through their own app or website. The app shows your money growing, but you can never withdraw it.",
+        "sign": "Guaranteed or very high returns, their own app, and fees to withdraw.",
+        "do": "Invest only through a SEBI-registered broker you looked up yourself. If you can't withdraw, stop paying and report it."
+      },
+      "hi": {
+        "title": "पक्के मुनाफ़े का वादा झूठा होता है",
+        "how": "कोई “ट्रेडिंग एक्सपर्ट” ग्रुप 20–30% मुनाफ़े का वादा करता है, मुनाफ़े के स्क्रीनशॉट दिखाता है और अपने ऐप या वेबसाइट से निवेश करवाता है। ऐप में पैसा बढ़ता दिखता है, पर निकाल कभी नहीं पाते।",
+        "sign": "पक्का या बहुत ज़्यादा मुनाफ़ा, उनका अपना ऐप, और पैसे निकालने के लिए फ़ीस।",
+        "do": "सिर्फ़ उसी सेबी-पंजीकृत ब्रोकर से निवेश करें जिसे आपने ख़ुद ढूँढा हो। पैसा न निकले तो और पैसे न दें और शिकायत करें।"
+      }
+    },
+    {
+      "id": "sextortion",
+      "category": "extortion",
+      "en": {
+        "title": "A stranger's video call, then a threat",
+        "how": "An unknown number makes a video call that shows explicit content, records your face, and then threatens to send the video to your contacts unless you pay. Sometimes a fake “police officer” calls next.",
+        "sign": "A video call from an unknown number, then a demand for money.",
+        "do": "Don't pay: paying brings more demands. Don't answer further calls, keep screenshots, and report it on cybercrime.gov.in or 1930."
+      },
+      "hi": {
+        "title": "अनजान का वीडियो कॉल, फिर धमकी",
+        "how": "किसी अनजान नंबर से वीडियो कॉल आती है जिसमें अश्लील सामग्री होती है, आपका चेहरा रिकॉर्ड कर लिया जाता है, फिर पैसे न देने पर वीडियो आपके रिश्तेदारों को भेजने की धमकी मिलती है। कई बार बाद में नकली “पुलिस अफ़सर” भी फ़ोन करता है।",
+        "sign": "अनजान नंबर से वीडियो कॉल, फिर पैसों की माँग।",
+        "do": "पैसे न दें: देने पर माँग बढ़ती जाती है। आगे की कॉल न उठाएँ, स्क्रीनशॉट रखें, और cybercrime.gov.in या 1930 पर शिकायत करें।"
+      }
+    },
+    {
+      "id": "lottery",
+      "category": "prize_or_refund",
+      "en": {
+        "title": "You can't win a lottery you never entered",
+        "how": "A call or WhatsApp message says you have won a KBC lottery, a car or a lucky draw. To release the prize you must first pay “tax”, “GST” or a “processing fee”.",
+        "sign": "A prize you never applied for and a fee before you get it.",
+        "do": "Ignore it. Real prizes never ask you to pay first. Block and report the number."
+      },
+      "hi": {
+        "title": "जिस लॉटरी में भाग नहीं लिया, वह जीत नहीं सकते",
+        "how": "कॉल या व्हाट्सऐप मैसेज आता है कि आपने केबीसी लॉटरी, कार या लकी ड्रॉ जीता है। इनाम पाने के लिए पहले “टैक्स”, “जीएसटी” या “प्रोसेसिंग फ़ीस” भरनी होगी।",
+        "sign": "ऐसा इनाम जिसके लिए आपने कभी भाग नहीं लिया, और उसे पाने से पहले फ़ीस।",
+        "do": "अनदेखा करें। असली इनाम के लिए पहले पैसे नहीं देने पड़ते। नंबर ब्लॉक करें और शिकायत करें।"
+      }
+    },
+    {
+      "id": "bank_1600",
+      "category": "kyc_or_account_block",
+      "en": {
+        "title": "Real bank calls come from 1600 numbers",
+        "how": "Under TRAI rules, banks and financial companies make service and transaction calls from numbers starting 1600. Scammers call from ordinary mobile numbers and say they are from your bank.",
+        "sign": "A “bank” calling from a normal 10-digit mobile number.",
+        "do": "Be suspicious and never share an OTP or PIN. To check, hang up and call the number on your card, passbook or the bank's official app."
+      },
+      "hi": {
+        "title": "असली बैंक की कॉल 1600 वाले नंबर से आती है",
+        "how": "ट्राई के नियमों के तहत बैंक और वित्तीय कंपनियाँ सेवा और लेनदेन की कॉल 1600 से शुरू होने वाले नंबरों से करती हैं। स्कैमर साधारण मोबाइल नंबर से फ़ोन करके ख़ुद को बैंक का बताते हैं।",
+        "sign": "साधारण 10 अंकों वाले मोबाइल नंबर से “बैंक” की कॉल।",
+        "do": "सावधान रहें और कभी ओटीपी या पिन न बताएँ। जाँचने के लिए फ़ोन काटें और कार्ड, पासबुक या बैंक के आधिकारिक ऐप पर दिए नंबर पर फ़ोन करें।"
+      }
+    },
+    {
+      "id": "fake_customer_care",
+      "category": "remote_access",
+      "en": {
+        "title": "Customer care numbers from search results can be fake",
+        "how": "You search online for a company's helpline to fix a refund or a failed payment. The number in an ad or a random website belongs to a scammer, who asks for a screen-sharing app or a payment to “process the refund”.",
+        "sign": "A “helpline” that needs your PIN, a payment or a remote-access app.",
+        "do": "Take helpline numbers only from the company's official app or website."
+      },
+      "hi": {
+        "title": "सर्च में मिले कस्टमर केयर नंबर नकली हो सकते हैं",
+        "how": "रिफ़ंड या अटके पेमेंट के लिए आप इंटरनेट पर किसी कंपनी का हेल्पलाइन नंबर ढूँढते हैं। किसी विज्ञापन या अनजान वेबसाइट पर दिया नंबर स्कैमर का होता है, जो “रिफ़ंड प्रोसेस” करने के लिए स्क्रीन शेयर ऐप या पेमेंट माँगता है।",
+        "sign": "ऐसी “हेल्पलाइन” जो आपका पिन, पेमेंट या रिमोट ऐक्सेस ऐप माँगे।",
+        "do": "हेल्पलाइन नंबर सिर्फ़ कंपनी के आधिकारिक ऐप या वेबसाइट से लें।"
+      }
+    },
+    {
+      "id": "kyc_link",
+      "category": "kyc_or_account_block",
+      "en": {
+        "title": "“Update KYC or your account will be blocked”",
+        "how": "An SMS or WhatsApp message says your KYC, PAN or account has expired and gives a link. The page looks like your bank's and asks for your login, card details and OTP.",
+        "sign": "A link in a message plus a threat to block your account today.",
+        "do": "Don't tap the link. Update KYC only in your bank's official app or at the branch. Satark's link check can tell you if a site is fake."
+      },
+      "hi": {
+        "title": "“केवाईसी अपडेट करें वरना खाता बंद हो जाएगा”",
+        "how": "एसएमएस या व्हाट्सऐप पर मैसेज आता है कि आपका केवाईसी, पैन या खाता एक्सपायर हो गया है, साथ में एक लिंक होता है। पेज बैंक जैसा दिखता है और लॉगिन, कार्ड की जानकारी और ओटीपी माँगता है।",
+        "sign": "मैसेज में लिंक और आज ही खाता बंद करने की धमकी।",
+        "do": "लिंक न खोलें। केवाईसी सिर्फ़ बैंक के आधिकारिक ऐप या शाखा में अपडेट करें। सतर्क का लिंक चेक बता सकता है कि साइट नकली है या नहीं।"
+      }
+    }
+  ]
+}

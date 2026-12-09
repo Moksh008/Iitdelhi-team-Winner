@@ -69,6 +69,7 @@ object SecurityCenter {
     private const val NOTIFY_LINK = 4100
     private const val NOTIFY_REMOTE = 4200
     private const val NOTIFY_HIGH = 4300
+    private const val NOTIFY_CALLER = 4400
 
     private val saver = Executors.newSingleThreadExecutor()
     private val events = ArrayDeque<Event>()
@@ -132,6 +133,19 @@ object SecurityCenter {
         add(context, Event(0, now, "scam_call", Signal.SCAM_TALK, "warning", "Scam call: $title",
             if (trigger.isNotBlank()) "Triggered by: “${trigger.take(160)}”" else "Heard during a call."))
         correlate(context)
+    }
+
+    /** The call-screening service flagged an incoming number (reported, international or hidden). */
+    fun onCallerFlagged(context: Context, verdict: CallerCheck.Verdict, number: String?) {
+        val now = System.currentTimeMillis()
+        val shown = number?.takeIf { it.isNotBlank() } ?: "Hidden number"
+        if (!synchronized(this) { load(context); throttle("caller:${verdict.kind}:$shown", now, 2 * 60 * 1000L) }) return
+        val high = verdict.level == "high"
+        // A reported number counts as scam evidence for incidents; a foreign or hidden number alone does not.
+        add(context, Event(0, now, "caller_${verdict.kind}", if (high) Signal.SCAM_TALK else null,
+            if (high) "high" else "info", "${verdict.title}: $shown", verdict.detail))
+        notify(context, NOTIFY_CALLER, "${verdict.title} calling — $shown", verdict.detail, high)
+        if (high) correlate(context)
     }
 
     /** The app found scam signs in a checked message / recording or a dangerous link in a message. */

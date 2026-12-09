@@ -4,6 +4,7 @@ import { extractLocation, findCity } from '../../engine/locationExtractor';
 import { findTriggerStatement } from '../../engine/localAnalyzer';
 import { SatarkNative, isNativeApp } from '../../native/satarkNative';
 import NearbyHelpPanel from './NearbyHelpPanel';
+import { BANK_CLAIM_CATEGORIES } from '../../engine/callerCheck';
 
 // Which kind of nearby place helps most to verify each scam pattern.
 const PLACE_FOR_CATEGORY = {
@@ -72,6 +73,23 @@ export default function ScamAlertPanel({ alert, onClose, onEmergency }) {
     return () => { cancelled = true; };
   }, [alert]);
 
+  // What the call-screening check said about the number of the call in progress.
+  const [caller, setCaller] = useState(null);
+  useEffect(() => {
+    if (!alert || !isNativeApp) return undefined;
+    let cancelled = false;
+    SatarkNative.getLastCaller().then(result => !cancelled && setCaller(result?.caller || null)).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [alert]);
+  const callerNote = useMemo(() => {
+    if (!caller) return null;
+    if (caller.level === 'high' || caller.level === 'caution') return { danger: caller.level === 'high', text: `${caller.title}: ${caller.detail}` };
+    if (caller.kind === 'ordinary' && caller.mobile && BANK_CLAIM_CATEGORIES.has(alert?.category)) {
+      return { danger: false, text: 'This call came from an ordinary mobile number. Under TRAI rules, banks’ service calls come from numbers starting 1600. Hang up and call the number on your card or passbook.' };
+    }
+    return null;
+  }, [caller, alert]);
+
   if (!alert) return null;
 
   return (
@@ -84,6 +102,7 @@ export default function ScamAlertPanel({ alert, onClose, onEmergency }) {
         <h2>{alert.title || 'Verify this call independently'}</h2>
         <p>{alert.advice || 'These signs are not proof of fraud. Do not send money based only on an urgent claim.'}</p>
         {trigger && <p className="trigger-line" id="alert-trigger">Triggered by: “{trigger}”</p>}
+        {callerNote && <p className={`notice ${callerNote.danger ? '' : 'warning'}`} id="alert-caller-note">{callerNote.text}</p>}
         <p className="fine-print">This is advice, not proof. Satark never blocks a payment or calls anyone for you.</p>
       </section>
 

@@ -1,0 +1,19 @@
+{
+  "note": "Parity vectors for src/engine/callerCheck.js and android CallerCheck.kt, using the bundled scam-intel-feed.json. 'reported' numbers are the fictional demo entries in that feed.",
+  "cases": [
+    { "number": "+91 1600 123 456", "kind": "registered_service", "mobile": false },
+    { "number": "1601234567", "kind": "registered_service", "mobile": false },
+    { "number": "+911401234567", "kind": "registered_promo", "mobile": false },
+    { "number": "+91 98102 43109", "kind": "reported", "mobile": true },
+    { "number": "98102 43109", "kind": "reported", "mobile": true },
+    { "number": "+92 301 229104", "kind": "reported", "mobile": false },
+    { "number": "+44 20 7946 0958", "kind": "international", "mobile": false },
+    { "number": "0044 20 7946 0958", "kind": "international", "mobile": false },
+    { "number": "", "kind": "hidden", "mobile": false },
+    { "number": "+91 98765 43210", "kind": "ordinary", "mobile": true },
+    { "number": "09876543210", "kind": "ordinary", "mobile": true },
+    { "number": "011 2345 6789", "kind": "ordinary", "mobile": false },
+    { "number": "+91 74011 20034", "kind": "ordinary", "mobile": true },
+    { "number": "1930", "kind": "ordinary", "mobile": false }
+  ]
+}

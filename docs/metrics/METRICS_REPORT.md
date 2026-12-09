@@ -1,6 +1,6 @@
 # Satark metrics report
 
-Generated 2026-10-24T18:49:47.763Z by `npm run metrics` (tools/eval/run-metrics.mjs). Lexicon v1.
+Generated 2026-12-09T05:28:00.702Z by `npm run metrics` (tools/eval/run-metrics.mjs). Lexicon v1.
 
 **Demo-scale, synthetic data.** 15 scripted scam calls and 3 benign calls, each in English, Hindi and Hinglish, plus 300 simulated user-weeks of everyday calls and payments (seed 20261025). Time to detect assumes 3 s per utterance, as the scripts are written. These are not field results.
 
@@ -10,52 +10,43 @@ The headline numbers. The demo reported-number list is built from these same scr
 
 | Set | Calls | Nudge recall | Tier-2 recall (pay during call) | Median time to detect | P90 time to detect |
 |---|---|---|---|---|---|
-| 10 trained types | 30 | 63.3% | 63.3% | 6 s | 15 s |
-| 5 unseen types | 15 | 53.3% | 53.3% | 6 s | 9 s |
-| All 15 | 45 | 60% | 60% | 6 s | 15 s |
+| 10 trained types | 30 | 86.7% | 86.7% | 6 s | 15 s |
+| 5 unseen types | 15 | 66.7% | 66.7% | 6 s | 9 s |
+| All 15 | 45 | 80% | 80% | 6 s | 9 s |
 
 "Unseen" means these five scam types were held out when the scenarios were partitioned. The rule lexicon is hand-written, not trained, and its authors may have seen these scripts, so treat unseen recall as optimistic.
 
 Missed tier-2 pauses (payment during the call):
-- customs_parcel_fedex [hi] tier 0, C=0.55
-- electricity_disconnection [hi] tier 0, C=0
 - electricity_disconnection [hinglish] tier 0, C=0.4
-- bank_kyc_sim_expiry [hi] tier 0, C=0
+- bank_kyc_sim_expiry [hi] tier 0, C=0.4
 - bank_kyc_sim_expiry [hinglish] tier 0, C=0.45
-- telegram_wfh_task [hi] tier 0, C=0
-- kbc_lottery_winner [hi] tier 0, C=0
-- fake_loan_approval [hi] tier 0, C=0
-- reward_points_expiry [hi] tier 0, C=0
-- ananydesk_screen_share [hi] tier 0, C=0
-- distressed_relative [hi] tier 0, C=0.3
-- unseen_ai_voice_kidnap [hi] tier 0, C=0
+- fake_loan_approval [hi] tier 0, C=0.3
+- unseen_ai_voice_kidnap [hi] tier 0, C=0.3
 - unseen_ai_voice_kidnap [hinglish] tier 0, C=0.3
-- unseen_sebi_ipo_scheme [hi] tier 0, C=0
+- unseen_sebi_ipo_scheme [hi] tier 0, C=0.3
 - unseen_sextortion_blackmail [hi] tier 0, C=0.3
 - unseen_sextortion_blackmail [hinglish] tier 0, C=0.3
-- unseen_tax_audit_seizure [hi] tier 0, C=0
-- unseen_visa_deportation [hi] tier 0, C=0
 
-With the signed demo list of reported numbers switched on (the N signal), tier-2 recall on all 15 is 60% and nudge recall 62.2%.
+With the signed demo list of reported numbers switched on (the N signal), tier-2 recall on all 15 is 80% and nudge recall 80%.
 
 ## 2. Per-language results (all 15 scam types, rules only)
 
 | Language | Nudge recall | Tier-2 recall | Median time to detect |
 |---|---|---|---|
 | English | 100% | 100% | 6 s |
-| Hindi (Devanagari) | 6.7% | 6.7% | 15 s |
+| Hindi (Devanagari) | 66.7% | 66.7% | 9 s |
 | Hinglish (romanised) | 73.3% | 73.3% | 6 s |
 
-Gap between best and worst language: **93.3 points** (nudge), **93.3 points** (tier 2).
+Gap between best and worst language: **33.3 points** (nudge), **33.3 points** (tier 2).
 
 ## 3. When the payment comes later (C holds 30 min after the last cue, then halves every 60 min)
 
 | Payment made | Tier-2 recall | Any warning |
 |---|---|---|
-| during the call | 60% | 60% |
-| 10 min after | 60% | 60% |
-| 30 min after | 60% | 60% |
-| 60 min after | 0% | 8.9% |
+| during the call | 80% | 80% |
+| 10 min after | 80% | 80% |
+| 30 min after | 80% | 80% |
+| 60 min after | 0% | 11.1% |
 | 120 min after | 0% | 0% |
 
 ## 4. False positives and alert load (simulated user-weeks)
@@ -79,8 +70,8 @@ The benign scripted calls (tuition to son, angry contractor, grocery) gave **0 t
 
 | Step | p50 | p95 | max |
 |---|---|---|---|
-| Score one utterance (rules + tier) | 0.122 ms | 0.166 ms | 2.261 ms |
-| Payment check (P + dual-signal gate) | 4.069 ms | 5.217 ms | 10.265 ms |
+| Score one utterance (rules + tier) | 0.091 ms | 0.136 ms | 0.903 ms |
+| Payment check (P + dual-signal gate) | 1.399 ms | 2.216 ms | 4.495 ms |
 
 On-phone numbers still need measuring: Whisper speech-to-text time per utterance dominates and is logged by the Android app (`adb logcat -s SatarkOverlay`).
 

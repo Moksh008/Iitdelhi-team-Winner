@@ -4,4 +4,6 @@
     <string name="title_activity_main">Satark</string>
     <string name="package_name">in.satark.shield</string>
     <string name="custom_url_scheme">in.satark.shield</string>
+    <string name="share_label">Check with Satark</string>
+    <string name="accessibility_description">Lets Satark keep hearing a phone call so it can warn you about a scam while you are still on the call. Satark does not read your screen or control anything; speech is turned into text on this phone and the audio is never saved.</string>
 </resources>

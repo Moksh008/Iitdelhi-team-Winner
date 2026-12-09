@@ -21,6 +21,8 @@ class SpeechSegmenter(
     /** Called for every frame with its loudness (RMS) and whether speech is in progress. */
     private val onLevel: (rms: Float, inSpeech: Boolean) -> Unit = { _, _ -> },
 ) {
+    /** Boost for quiet input, e.g. a speakerphone call heard from the table; 1 = none. */
+    @Volatile var gain = 1f
     private var noiseFloor = 0.003f
     private var speechFrames = 0
     private var silenceFrames = 0
@@ -29,6 +31,8 @@ class SpeechSegmenter(
     private val current = ArrayList<FloatArray>()
 
     fun accept(frame: FloatArray) {
+        val g = gain
+        if (g != 1f) for (i in frame.indices) frame[i] = (frame[i] * g).coerceIn(-1f, 1f)
         var sum = 0.0
         for (s in frame) sum += s * s
         val rms = sqrt(sum / frame.size).toFloat()

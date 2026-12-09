@@ -584,7 +584,8 @@ class SatarkNativePlugin : Plugin() {
     /** Current listening state (status, mic level, live transcript lines, alert). */
     @PluginMethod
     fun getListeningState(call: PluginCall) {
-        call.resolve(JSObject(SatarkOverlayService.latestState.toString()))
+        // Call-audio access is a settings toggle the user may change while listening is off.
+        call.resolve(JSObject(SatarkOverlayService.latestState.toString()).put("callAudioAccess", SatarkAccessibilityService.isSwitchedOn(context)))
     }
 
     fun notifyAlertOpened() = notifyListeners("alertOpened", JSObject())
@@ -613,8 +614,67 @@ class SatarkNativePlugin : Plugin() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.startForegroundService(intent) else context.startService(intent)
     }
 
+    // ---- Warn before answering: call screening and number checks ----
+
+    @PluginMethod
+    fun getCallScreening(call: PluginCall) {
+        call.resolve(JSObject().put("supported", CallScreening.isSupported(context)).put("enabled", CallScreening.isEnabled(context)))
+    }
+
+    /** Shows Android's dialog to make Satark the call-screening app: { status: 'enabled' | 'denied' | 'unsupported' }. */
+    @PluginMethod
+    fun requestCallScreening(call: PluginCall) {
+        if (CallScreening.isEnabled(context)) {
+            call.resolve(JSObject().put("status", "enabled"))
+            return
+        }
+        val intent = CallScreening.requestIntent(context)
+        if (intent == null) {
+            call.resolve(JSObject().put("status", "unsupported"))
+            return
+        }
+        startActivityForResult(call, intent, "onCallScreeningResult")
+    }
+
+    @ActivityCallback
+    private fun onCallScreeningResult(call: PluginCall?, result: ActivityResult) {
+        call?.resolve(JSObject().put("status", if (CallScreening.isEnabled(context)) "enabled" else "denied"))
+    }
+
+    /** Checks a typed number: { kind, mobile, level, title, detail, feed }. */
+    @PluginMethod
+    fun checkNumber(call: PluginCall) {
+        val feed = IntelFeed.bundled(context)
+        call.resolve(verdictJson(CallerCheck.check(call.getString("number"), feed)).put("feed", feed != null))
+    }
+
+    /** The latest incoming call's verdict if it rang in the last 2 hours: { caller } or { caller: null }. */
+    @PluginMethod
+    fun getLastCaller(call: PluginCall) {
+        val verdict = CallerCheck.recentIncoming()
+        call.resolve(JSObject().apply { if (verdict != null) put("caller", verdictJson(verdict)) else put("caller", null as Any?) })
+    }
+
+    private fun verdictJson(v: CallerCheck.Verdict) = JSObject()
+        .put("kind", v.kind).put("mobile", v.mobile).put("level", v.level ?: org.json.JSONObject.NULL)
+        .put("title", v.title).put("detail", v.detail)
+
+    /** Text the user shared to Satark from another app (or none). Taken once. */
+    @PluginMethod
+    fun takeSharedText(call: PluginCall) {
+        val text = pendingSharedText
+        pendingSharedText = null
+        call.resolve(JSObject().apply { if (text != null) put("text", text) })
+    }
+
+    /** MainActivity received a share while the app was open. */
+    fun notifySharedText() {
+        notifyListeners("sharedText", JSObject())
+    }
+
     companion object {
         private const val MICROPHONE_REQUEST = 3201
         @Volatile var instance: SatarkNativePlugin? = null
+        @Volatile var pendingSharedText: String? = null
     }
 }

@@ -165,6 +165,9 @@ class SatarkRules(lexiconJson: String) {
 
         fun normalizeWords(text: String): List<String> =
             Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFC)
+                // Devanagari spelling fold, same as localAnalyzer.js: drop nukta, chandrabindu -> anusvara.
+                .replace("\u093C", "")
+                .replace('\u0901', '\u0902')
                 .replace(NON_WORD, " ")
                 .trim()
                 .split(' ')

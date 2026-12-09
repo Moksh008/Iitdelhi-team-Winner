@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Exists only so Android lets Satark keep hearing the microphone during a phone call
+     (see SatarkAccessibilityService). No screen content is requested. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityEventTypes="typeWindowStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
-    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
-    android:canRetrieveWindowContent="true"
-    android:description="@string/app_name"
-    android:notificationTimeout="100"
-    android:packageNames="com.whatsapp,org.telegram.messenger,com.google.android.dialer,com.samsung.android.dialer,com.phonepe.app,net.one97.paytm,com.google.android.apps.nbu.paisa.user" />
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/accessibility_description"
+    android:notificationTimeout="1000" />

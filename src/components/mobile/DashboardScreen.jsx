@@ -4,6 +4,7 @@ import {
   RefreshCw, ShieldAlert, ShieldCheck, ShieldOff, Trash2,
 } from 'lucide-react';
 import { SatarkNative, isNativeApp } from '../../native/satarkNative';
+import ScamOfWeekCard from './ScamOfWeekCard';
 import {
   clearSecurityEvents, dismissRiskAlerts, getDashboard, onLocalSecurityChange, runSecurityScan,
 } from '../../services/securityEvents';
@@ -102,6 +103,8 @@ export default function DashboardScreen({ active, onNavigate, onEmergency }) {
     if (action === 'shield') return toggleShield();
     if (action === 'feed') return act(() => SatarkNative.updateThreatFeed(), result => (result?.error || `Threat list updated: ${result?.count || 0} sites.`));
     if (action === 'remote' || action === 'checklist') return onEmergency();
+    if (action === 'call_screening') return act(() => SatarkNative.requestCallScreening(), result => (
+      result?.status === 'enabled' ? 'Call warnings are on.' : 'Call warnings were not switched on.'));
     if (SETTINGS_ACTIONS.has(action)) return SatarkNative.openSettingsPage({ page: action });
     return undefined;
   };
@@ -110,6 +113,8 @@ export default function DashboardScreen({ active, onNavigate, onEmergency }) {
   if (risk === 'high') hero = { tone: 'danger', icon: ShieldAlert, title: 'High risk — act now', text: 'Several scam signs happened together. Don’t pay or share any OTP.' };
   else if (risk === 'warning') hero = { tone: 'warning', icon: AlertTriangle, title: 'Warning — check the alerts below', text: 'Satark noticed a scam sign recently.' };
   else if (!isNativeApp) hero = { tone: 'warning', icon: ShieldCheck, title: 'Message checks ready', text: 'Link blocking and screen-sharing protection run in the Android app.' };
+  else if (shieldOn && shield?.lockdown) hero = { tone: 'danger', icon: ShieldOff, title: 'Internet blocked by a VPN setting', text: 'Android’s “Block connections without VPN” is on for Satark, which cuts off every app. Turn it off under Settings → VPN → Satark (see the Protect tab).' };
+  else if (shieldOn && shield?.privateDnsBypass) hero = { tone: 'warning', icon: ShieldOff, title: 'Partly protected', text: 'Android’s Private DNS is set to a specific provider, so scam links are not blocked. Set Private DNS to Automatic in the Protect tab.' };
   else if (shieldOn) hero = { tone: 'success', icon: ShieldCheck, title: 'You’re protected', text: 'Links, screen-sharing apps and scam signs are being watched on this phone.' };
   else hero = { tone: 'warning', icon: ShieldOff, title: 'Partly protected', text: 'Turn protection on to block scam links and watch for screen-sharing apps.' };
   const HeroIcon = hero.icon;
@@ -137,6 +142,8 @@ export default function DashboardScreen({ active, onNavigate, onEmergency }) {
       </section>
 
       {message && <p className="notice" role="status" id="dashboard-message">{message}</p>}
+
+      <ScamOfWeekCard />
 
       {alerts.length > 0 && (
         <section className="card" id="risk-alerts">

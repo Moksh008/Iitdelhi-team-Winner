@@ -61,16 +61,15 @@ class ScamDomainRules(json: String) {
         val foldedJoined = fold(joined)
         val brand = words.firstOrNull { it in wholeBrands || fold(it) in wholeBrands }?.let { fold(it) }
             ?: partBrands.firstOrNull { joined.contains(it) || foldedJoined.contains(it) }
+        // A misspelt official name ("hdfc-bank.com") is the more specific reason, so it is checked first.
+        val squatted = typoSquatOf(siteName(domain))
+        if (squatted != null) return Verdict(true, REASON_TYPOSQUAT, "imitates the official \"$squatted\" site name")
         if (brand != null) {
             val baitWord = bait.firstOrNull { b -> b != brand && words.any { it == b } || (b.length >= 5 && foldedJoined.replace(brand, "").contains(b)) }
             if (baitWord != null) {
                 return Verdict(true, REASON_LOOKALIKE, "uses the name \"$brand\" but is not an official $brand site (and says \"$baitWord\")")
             }
         }
-
-        val name = siteName(domain)
-        val squatted = typoSquatOf(name)
-        if (squatted != null) return Verdict(true, REASON_TYPOSQUAT, "imitates the official \"$squatted\" site name")
         return Verdict(false)
     }
 

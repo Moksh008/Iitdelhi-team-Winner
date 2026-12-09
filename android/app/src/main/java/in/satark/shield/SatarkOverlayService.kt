@@ -123,6 +123,8 @@ class SatarkOverlayService : Service() {
         private const val MAX_TRANSCRIPT_CHARS = 1200
         private const val MAX_BATCH_SAMPLES = 25 * WhisperEngine.SAMPLE_RATE
         private const val WATCHDOG_MS = 2000L
+        /** Microphone boost during a phone call (speakerphone audio measured ~4x quieter than normal speech). */
+        private const val IN_CALL_GAIN = 4f
         private const val RESTART_AFTER_MS = 4000L
         @Volatile var isRunning = false
             private set
@@ -211,7 +213,13 @@ class SatarkOverlayService : Service() {
                 startForeground(NOTIFICATION_ID, notification, type)
             } catch (error: Exception) {
                 Log.w("SatarkOverlay", "startForeground with type $type failed", error)
-                startForeground(NOTIFICATION_ID, notification)
+                // Not the manifest types: they include microphone, which Android refuses here too.
+                val fallback = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
+                try {
+                    startForeground(NOTIFICATION_ID, notification, fallback)
+                } catch (again: Exception) {
+                    Log.w("SatarkOverlay", "startForeground with type $fallback failed", again)
+                }
             }
         } else {
             startForeground(NOTIFICATION_ID, notification)
@@ -274,8 +282,12 @@ class SatarkOverlayService : Service() {
         }
     }
 
+    private var liveSegmenter: SpeechSegmenter? = null
+
     private fun startCapture() {
         val segmenter = SpeechSegmenter(onUtterance = ::onUtterance, onLevel = ::onLevel)
+        segmenter.gain = if (inCall) IN_CALL_GAIN else 1f
+        liveSegmenter = segmenter
         capture = MicrophoneCapture(
             segmenter,
             onError = { message ->
@@ -310,14 +322,19 @@ class SatarkOverlayService : Service() {
             val call = phoneCallActive()
             if (call != inCall) {
                 inCall = call
+                // Call audio arrives much quieter than someone talking to the phone.
+                liveSegmenter?.gain = if (call) IN_CALL_GAIN else 1f
                 refreshStatus()
                 render()
                 publish()
             }
             val now = System.currentTimeMillis()
-            if (micBlocked && !call && blockedSince > 0 && now - blockedSince > RESTART_AFTER_MS && now - lastRestart > RESTART_AFTER_MS) {
+            // During a call a restart only helps once the user switched Satark on under Accessibility:
+            // Android then lets a foreground service keep capturing with the VOICE_RECOGNITION source.
+            val canRetry = !call || SatarkAccessibilityService.isSwitchedOn(this@SatarkOverlayService)
+            if (micBlocked && canRetry && blockedSince > 0 && now - blockedSince > RESTART_AFTER_MS && now - lastRestart > RESTART_AFTER_MS) {
                 lastRestart = now
-                Log.i("SatarkOverlay", "microphone still silent after the call; restarting it")
+                Log.i("SatarkOverlay", if (call) "microphone silent during the call; restarting it" else "microphone still silent after the call; restarting it")
                 val old = capture
                 capture = null
                 Thread({
@@ -382,6 +399,15 @@ class SatarkOverlayService : Service() {
         transcriber.execute(::transcribeWaiting)
     }
 
+    /** Quiet speech (a distant speakerphone) is scaled up so the speech model hears a normal level. */
+    private fun normalizeQuiet(audio: FloatArray) {
+        var peak = 0f
+        for (s in audio) { val a = kotlin.math.abs(s); if (a > peak) peak = a }
+        if (peak < 1e-4f || peak >= 0.3f) return
+        val g = minOf(0.5f / peak, 10f)
+        for (i in audio.indices) audio[i] *= g
+    }
+
     private fun transcribeWaiting() {
         while (true) {
             val batch = synchronized(waitingAudio) {
@@ -407,6 +433,7 @@ class SatarkOverlayService : Service() {
             val audio = FloatArray(batch.sumOf { it.size })
             var offset = 0
             for (part in batch) { part.copyInto(audio, offset); offset += part.size }
+            normalizeQuiet(audio)
             try {
                 val result = SpeechModel.get(this).transcribe(audio)
                 Log.i("SatarkOverlay", "transcribed ${audio.size / 16} ms audio (${batch.size} utterance(s)): encoder ${result.encoderMs} ms, decoder ${result.decoderMs} ms, ${result.tokens} tokens")
@@ -449,9 +476,14 @@ class SatarkOverlayService : Service() {
     private fun refreshStatus() {
         if (!sensing) return
         status = when {
-            micBlocked && inCall -> "Android mutes the microphone for other apps during a phone call, so Satark cannot hear this call. Listening resumes by itself when the call ends. To check a call, run Satark on a second phone next to the speaker."
+            micBlocked && inCall && SatarkAccessibilityService.isSwitchedOn(this) ->
+                "Android is muting the microphone during this call. Trying again - keep the call on speaker so both voices are heard."
+            micBlocked && inCall ->
+                "Android mutes the microphone for apps during a phone call. To let Satark hear calls, switch on Satark under Settings > Accessibility, then keep calls on speaker."
             micBlocked -> "No sound is reaching Satark from the microphone. Another app (call recorder, voice assistant) may be using it. Trying again by itself…"
             transcribing -> "Converting speech to text on this phone..."
+            inCall && hearingSpeech -> "Hearing the call..."
+            inCall -> "Listening to the call - keep it on speaker"
             hearingSpeech -> "Hearing speech..."
             else -> "Listening - speak now"
         }
@@ -470,6 +502,7 @@ class SatarkOverlayService : Service() {
         .put("transcribing", transcribing)
         .put("micBlocked", micBlocked)
         .put("inCall", inCall)
+        .put("callAudioAccess", SatarkAccessibilityService.isSwitchedOn(this))
         .put("lines", JSONArray(heardLines))
         .put("transcript", transcript)
         .put("expanded", expanded)

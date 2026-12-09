@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AlertTriangle, Link2, Mic, ShieldAlert, Square } from 'lucide-react';
 import { SatarkNative, isNativeApp } from '../../native/satarkNative';
 import RecordingCheck from './RecordingCheck';
+import CallerCheckCard from './CallerCheckCard';
 import RuleResult from './RuleResult';
 import { extractLinks, REASON_TEXT } from '../../engine/linkRules';
 import { findTriggerStatement } from '../../engine/localAnalyzer';
@@ -13,19 +14,23 @@ import { recordSecurityEvent } from '../../services/securityEvents';
  * check a recording, and check a pasted message (its words and its links) with
  * the same local rules. Nothing here leaves the phone.
  */
-export default function HomeScreen({ engine, onAlert, onCritical }) {
+export default function HomeScreen({ engine, onAlert, onCritical, shared }) {
   const [live, setLive] = useState(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [message, setMessage] = useState('');
   const [result, setResult] = useState(null);
   const [links, setLinks] = useState(null);
+  const [fromShare, setFromShare] = useState(false);
 
   useEffect(() => {
     let listener;
     SatarkNative.getListeningState().then(setLive).catch(() => undefined);
     SatarkNative.addListener('listeningUpdate', setLive).then(handle => { listener = handle; });
-    return () => listener?.remove();
+    // Coming back from Android settings (e.g. after switching on call audio) refreshes the state.
+    const onVisible = () => { if (document.visibilityState === 'visible') SatarkNative.getListeningState().then(setLive).catch(() => undefined); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { listener?.remove(); document.removeEventListener('visibilitychange', onVisible); };
   }, []);
 
   const listening = Boolean(live?.listening);
@@ -64,13 +69,13 @@ export default function HomeScreen({ engine, onAlert, onCritical }) {
     setNotice('Stopped. Nothing is being recorded.');
   };
 
-  const check = async () => {
-    const text = message.trim();
+  const check = async (input = message) => {
+    const text = input.trim();
     if (!text) return;
     // Each checked message is judged on its own.
     engine.startCallSession({ source: 'manual' });
     const { analysis } = engine.ingestChunk(text);
-    const trigger = analysis.action_tier > 0 ? findTriggerStatement(text) : '';
+    const trigger = analysis.indicators.length > 0 ? findTriggerStatement(text) : '';
     const checked = { ...analysis, transcript_excerpt: text, trigger };
     setResult(checked);
     onCritical?.(text, checked);
@@ -93,7 +98,22 @@ export default function HomeScreen({ engine, onAlert, onCritical }) {
     setMessage('');
     setResult(null);
     setLinks(null);
+    setFromShare(false);
   };
+
+  // A message shared from another app: show it and check it straight away.
+  useEffect(() => {
+    if (!shared?.text) return;
+    setMessage(shared.text);
+    setResult(null);
+    setLinks(null);
+    setFromShare(true);
+    check(shared.text);
+    // After App's scroll-to-top for the tab change, bring the result into view.
+    const timer = setTimeout(() => document.getElementById('message-card')?.scrollIntoView({ block: 'start' }), 50);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shared]);
 
   const dangerousLinks = Array.isArray(links) ? links.filter(link => link.blocked) : [];
 
@@ -132,6 +152,20 @@ export default function HomeScreen({ engine, onAlert, onCritical }) {
         {notice && <p className="notice" role="status">{notice}</p>}
       </section>
 
+      {isNativeApp && live && live.callAudioAccess === false && (
+        <section className="card" id="call-audio-card">
+          <h2>Hear phone calls</h2>
+          <p className="muted">
+            Android mutes the microphone for apps during a phone call. To let Satark listen to calls, switch on Satark under
+            Settings → Accessibility (Downloaded apps). Satark reads nothing on your screen. Keep calls on speaker so the caller is heard too.
+          </p>
+          <button type="button" id="btn-call-audio-settings" className="btn btn-primary btn-block"
+            onClick={() => SatarkNative.openSettingsPage({ page: 'accessibility' })}>
+            Open Accessibility settings
+          </button>
+        </section>
+      )}
+
       {live?.alert && (
         <div className="alert-banner" role="alert">
           <AlertTriangle size={22} />
@@ -163,20 +197,23 @@ export default function HomeScreen({ engine, onAlert, onCritical }) {
         </section>
       )}
 
-      <section className="card">
+      <CallerCheckCard />
+
+      <section className="card" id="message-card">
         <h2>Check a message</h2>
+        {fromShare && <p className="notice" id="shared-notice">Shared to Satark — checked on this phone.</p>}
         <div className="field">
           <label htmlFor="message-input">Paste an SMS, WhatsApp message or what a caller said</label>
           <textarea
             id="message-input"
             className="textarea"
             value={message}
-            onChange={event => { setMessage(event.target.value); setResult(null); setLinks(null); }}
+            onChange={event => { setMessage(event.target.value); setResult(null); setLinks(null); setFromShare(false); }}
             placeholder="e.g. Your KYC is pending, share the OTP or your account will be blocked"
           />
         </div>
         <div className="btn-row">
-          <button type="button" id="btn-check" className="btn btn-primary" onClick={check} disabled={!message.trim()}>Check</button>
+          <button type="button" id="btn-check" className="btn btn-primary" onClick={() => check()} disabled={!message.trim()}>Check</button>
           <button type="button" id="btn-clear" className="btn btn-secondary" onClick={clear} disabled={!message && !result}>Clear</button>
         </div>
 
@@ -206,7 +243,10 @@ export default function HomeScreen({ engine, onAlert, onCritical }) {
           </ul>
         )}
         {links === 'checking' && <p className="muted">Checking links…</p>}
-        <p className="fine-print">Words and links are checked on this phone. Nothing you paste is sent anywhere.</p>
+        <p className="fine-print">
+          Words and links are checked on this phone. Nothing you paste is sent anywhere.
+          {isNativeApp && ' Tip: in WhatsApp or Messages, long-press a message → Share → “Check with Satark”.'}
+        </p>
       </section>
     </>
   );

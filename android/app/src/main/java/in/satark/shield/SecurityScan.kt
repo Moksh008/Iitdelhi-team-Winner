@@ -78,6 +78,11 @@ object SecurityScan {
             check("overlay", "warn", "Call warnings can't appear over other apps", "Allow \"Display over other apps\" so the call guardian can warn you during a call.", "overlay")
         }
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !CallScreening.isEnabled(context)) {
+            check("call_screening", "info", "No warning before you answer",
+                "Let Satark check incoming numbers so a reported or foreign number is flagged before you pick up. Calls are never blocked.", "call_screening")
+        }
+
         if (!RemoteAccessMonitor.hasUsageAccess(context)) {
             check("usage", "info", "Usage access is off", "Allow it so Satark can tell when a screen-sharing app is running, even with link blocking off.", "usage")
         }

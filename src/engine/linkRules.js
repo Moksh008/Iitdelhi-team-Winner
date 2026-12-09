@@ -91,6 +91,9 @@ export function checkDomain(raw, inThreatFeed = null) {
   const foldedJoined = fold(joined);
   const wholeBrand = words.find(word => WHOLE_BRANDS.has(word) || WHOLE_BRANDS.has(fold(word)));
   const brand = (wholeBrand && fold(wholeBrand)) || PART_BRANDS.find(part => joined.includes(part) || foldedJoined.includes(part));
+  // A misspelt official name ("hdfc-bank.com") is the more specific reason, so it is checked first.
+  const squatted = typoSquatOf(siteName(domain));
+  if (squatted) return { blocked: true, reason: 'typosquat', detail: `imitates the official "${squatted}" site name` };
   if (brand) {
     const withoutBrand = foldedJoined.split(brand).join('');
     const bait = BAIT.find(b => (b !== brand && words.includes(b)) || (b.length >= 5 && withoutBrand.includes(b)));
@@ -98,8 +101,6 @@ export function checkDomain(raw, inThreatFeed = null) {
       return { blocked: true, reason: 'lookalike', detail: `uses the name "${brand}" but is not an official ${brand} site (and says "${bait}")` };
     }
   }
-  const squatted = typoSquatOf(siteName(domain));
-  if (squatted) return { blocked: true, reason: 'typosquat', detail: `imitates the official "${squatted}" site name` };
   return { blocked: false };
 }
 

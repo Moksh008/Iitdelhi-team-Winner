@@ -183,6 +183,22 @@ export default function ShieldScreen({ active, onEmergency }) {
           {running ? 'Turn off' : 'Turn on'}
         </button>
         {state?.error && <p className="notice danger">{state.error}</p>}
+        {state?.lockdown && (
+          <div className="notice danger" id="shield-lockdown">
+            <p>Android’s “Block connections without VPN” is switched on for Satark. Satark’s shield carries only website-name checks, so this
+              setting cuts off every app’s internet. Turn it off: Settings → VPN → Satark ⚙ → Block connections without VPN.</p>
+            <button type="button" className="btn btn-secondary btn-block" id="btn-vpn-settings"
+              onClick={() => SatarkNative.openSettingsPage({ page: 'vpn' })}>Open VPN settings</button>
+          </div>
+        )}
+        {state?.privateDnsBypass && (
+          <div className="notice danger" id="shield-private-dns">
+            <p>Android’s Private DNS is set to a specific provider, so websites skip Satark’s check and scam links are <strong>not</strong> blocked.
+              Set Private DNS to “Automatic” or “Off”.</p>
+            <button type="button" className="btn btn-secondary btn-block" id="btn-private-dns"
+              onClick={() => SatarkNative.openSettingsPage({ page: 'private_dns' })}>Open Private DNS settings</button>
+          </div>
+        )}
         <div className="row-between feed-row" id="threat-feed">
           <span className="fine-print">
             Threat list: {feed?.count ? `${feed.count.toLocaleString()} reported sites, updated ${ago(feed.updatedAt)}` : 'not downloaded yet'}

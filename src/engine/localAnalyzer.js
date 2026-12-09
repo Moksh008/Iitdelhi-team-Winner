@@ -6,16 +6,21 @@
  * android/app/src/main/java/in/satark/shield/SatarkRules.kt; both are checked
  * against shared/scam-rule-vectors.json so they cannot drift apart.
  *
- * Matching: lower-case, NFC-normalise, replace every non letter/mark/number
+ * Matching: lower-case, NFC-normalise, fold Devanagari nukta/chandrabindu, replace every non letter/mark/number
  * character with a space, then look for each term as a run of whole words.
  * A trailing "*" on a term's last word matches any word with that prefix.
  */
 import lexicon from '../../shared/scam-lexicon.json' with { type: 'json' };
 
 const NON_WORD = /[^\p{L}\p{M}\p{N}]+/gu;
+// Devanagari spelling fold: Hindi is typed with and without the nukta (फ़ोन / फोन)
+// and with chandrabindu or anusvara (पाँच / पांच). Drop the nukta, use anusvara.
+const NUKTA = /\u093C/g;
+const CHANDRABINDU = /\u0901/g;
 
 export function normalizeWords(text) {
-  return (text || '').toLowerCase().normalize('NFC').replace(NON_WORD, ' ').trim().split(' ').filter(Boolean);
+  return (text || '').toLowerCase().normalize('NFC').replace(NUKTA, '').replace(CHANDRABINDU, '\u0902')
+    .replace(NON_WORD, ' ').trim().split(' ').filter(Boolean);
 }
 
 function compileTerm(term) {

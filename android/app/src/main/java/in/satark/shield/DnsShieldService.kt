@@ -1,8 +1,13 @@
 package `in`.satark.shield
 
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.VpnService
@@ -10,7 +15,9 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
+import android.provider.Settings
 import android.util.Log
+import androidx.core.app.NotificationCompat
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.FileInputStream
@@ -18,6 +25,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.net.DatagramPacket
 import java.net.DatagramSocket
+import java.net.Inet6Address
 import java.net.InetAddress
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
@@ -46,6 +54,8 @@ class DnsShieldService : VpnService() {
     private val workers = Executors.newFixedThreadPool(4)
     private val generation = AtomicInteger()
     private var tun: ParcelFileDescriptor? = null
+    /** False when Android refused the foreground notification: the service then stops itself at once. */
+    private var foregroundOk = true
     private var output: FileOutputStream? = null
     private var mode = Mode.FILTER
     private lateinit var owner: ConnectionOwner
@@ -65,13 +75,16 @@ class DnsShieldService : VpnService() {
     /** Watches for screen-sharing / payment apps becoming active (usage history) and keeps the threat list fresh. */
     private val monitorTask = object : Runnable {
         override fun run() {
-            workers.execute { checkActivity() }
+            workers.execute { guarded { checkActivity() } }
             main.postDelayed(this, MONITOR_INTERVAL_MS)
         }
     }
 
     override fun onCreate() {
         super.onCreate()
+        // First thing: Android expects startForeground() right after startForegroundService().
+        // Foreground also keeps the shield running after the app is closed or swiped away.
+        foregroundOk = promoteToForeground()
         owner = ConnectionOwner(this)
         rules = ScamDomainRules(assets.open(DOMAINS_ASSET).bufferedReader().use { it.readText() })
         log = networkLog(this)
@@ -82,6 +95,13 @@ class DnsShieldService : VpnService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!foregroundOk) {
+            // Stopping now cancels Android's "did not call startForeground in time" crash.
+            lastError = "Android did not let the web shield run. Open Satark and turn protection on again."
+            stopSelf()
+            publish()
+            return START_NOT_STICKY
+        }
         when (intent?.action) {
             ACTION_STOP -> {
                 shutdown()
@@ -95,9 +115,49 @@ class DnsShieldService : VpnService() {
             // Started by the app or by Android's "always-on VPN".
             else -> if (tun == null) establish(if (lockedUntil > System.currentTimeMillis()) Mode.LOCK else Mode.FILTER)
         }
+        if (tun == null) {
+            // The tunnel could not be built (e.g. another app holds "always-on VPN"): don't keep a
+            // "protection is on" notification for a shield that isn't filtering. lastError tells the app why.
+            shutdown()
+            return START_NOT_STICKY
+        }
         prefs(this).edit().putBoolean(PREF_ENABLED, true).apply()
         publish()
         return START_STICKY
+    }
+
+    /** Shows the "protection is on" notification; false if Android refused (the caller stops the service). */
+    private fun promoteToForeground(): Boolean {
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                getSystemService(NotificationManager::class.java)
+                    ?.createNotificationChannel(NotificationChannel(CHANNEL_ID, "Satark web shield", NotificationManager.IMPORTANCE_LOW))
+            }
+            val notification = buildNotification()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+            true
+        } catch (error: Throwable) {
+            Log.w(TAG, "could not run the shield in the foreground", error)
+            false
+        }
+    }
+
+    private fun buildNotification(): Notification {
+        val open = PendingIntent.getActivity(
+            this, 1, Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_lock)
+            .setContentTitle("Satark protection is on")
+            .setContentText("Scam links are blocked on this phone. Nothing leaves the phone.")
+            .setContentIntent(open)
+            .setOngoing(true)
+            .build()
     }
 
     override fun onRevoke() {
@@ -120,6 +180,7 @@ class DnsShieldService : VpnService() {
         prefs(this).edit().putBoolean(PREF_ENABLED, false).apply()
         lockedUntil = 0
         closeTunnel()
+        try { stopForeground(STOP_FOREGROUND_REMOVE) } catch (_: Exception) {}
         stopSelf()
         publish()
     }
@@ -201,14 +262,25 @@ class DnsShieldService : VpnService() {
             val length = try { input.read(buffer) } catch (_: IOException) { break }
             if (length <= 0) continue
             val packet = buffer.copyOf(length)
-            val flow = DnsPacket.readFlow(packet, length) ?: continue
+            val flow = guarded { DnsPacket.readFlow(packet, length) } ?: continue
             val isDns = flow.protocol == DnsPacket.PROTO_UDP && flow.dstIp == TUN_DNS && flow.dstPort == 53
-            when {
-                isDns -> workers.execute { handleDns(packet, flow, loopMode, gen) }
-                loopMode == Mode.LOCK -> workers.execute { logLockedConnection(flow) }
-                // Filter mode routes only the DNS address; anything else is dropped.
+            // guarded: the pool rejects work once the shield is shutting down.
+            guarded {
+                when {
+                    isDns -> workers.execute { guarded { handleDns(packet, flow, loopMode, gen) } }
+                    loopMode == Mode.LOCK -> workers.execute { guarded { logLockedConnection(flow) } }
+                    // Filter mode routes only the DNS address; anything else is dropped.
+                }
             }
         }
+    }
+
+    /** A malformed packet or a refused system call must skip that packet, not crash the whole app. */
+    private inline fun <T> guarded(block: () -> T): T? = try {
+        block()
+    } catch (error: Exception) {
+        Log.w(TAG, "shield task failed", error)
+        null
     }
 
     private fun handleDns(packet: ByteArray, flow: DnsPacket.Flow, loopMode: Mode, gen: Int) {
@@ -225,7 +297,11 @@ class DnsShieldService : VpnService() {
             question.name in allowedDomains(this) -> ScamDomainRules.Verdict(false)
             else -> rules.check(question.name) { ThreatFeed.contains(it) }
         }
-        val answer = if (verdict.blocked) DnsPacket.nxdomain(query) else forward(query)
+        val answer = if (verdict.blocked) DnsPacket.nxdomain(query) else forward(query) ?: run {
+            // Nothing answered: tell the app now rather than leave it waiting out its own timeout.
+            Log.w(TAG, "no DNS server answered for ${question.name}")
+            DnsPacket.servfail(query)
+        }
         val redirected = verdict.blocked && viaShortener != null && loopMode == Mode.FILTER
         log.add(NetworkLog.Entry(
             time = now, uid = uid, packageName = pkg, app = app, target = question.name, kind = "dns",
@@ -242,7 +318,7 @@ class DnsShieldService : VpnService() {
             if (RemoteAccessMonitor.isPayment(pkg)) SecurityCenter.onPaymentActive(this, pkg, app)
         }
         if (verdict.blocked) publish()
-        if (answer == null || generation.get() != gen) return
+        if (generation.get() != gen) return
         write(DnsPacket.ipv4Udp(TUN_DNS, 53, flow.srcIp, flow.srcPort, answer))
     }
 
@@ -313,18 +389,31 @@ class DnsShieldService : VpnService() {
 
     private fun upstreamServers(): List<InetAddress> {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val servers = mutableListOf<InetAddress>()
+        // Satark is kept out of its own tunnel, so its default network is the real one (Wi-Fi or
+        // mobile data) and only that network's servers are sure to be reachable from here. Servers
+        // of other connected networks (e.g. mobile data while on Wi-Fi) usually are not; trying
+        // them first cost a full timeout per lookup, longer than apps wait for an answer.
+        val preferred = mutableListOf<InetAddress>()
+        val others = mutableListOf<InetAddress>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            @Suppress("DEPRECATION")
-            for (network in cm.allNetworks) {
-                val caps = cm.getNetworkCapabilities(network) ?: continue
-                if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) || !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) continue
-                cm.getLinkProperties(network)?.dnsServers?.let { servers += it }
+            try {
+                val active = cm.activeNetwork
+                @Suppress("DEPRECATION")
+                for (network in cm.allNetworks) {
+                    val caps = cm.getNetworkCapabilities(network) ?: continue
+                    if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) || !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) continue
+                    val servers = cm.getLinkProperties(network)?.dnsServers ?: continue
+                    if (network == active) preferred += servers else others += servers
+                }
+            } catch (error: SecurityException) {
+                // Needs ACCESS_NETWORK_STATE; without it, use the fallback servers instead of failing every lookup.
+                Log.w(TAG, "could not read the phone's DNS servers", error)
             }
         }
-        // Only if the phone reports no DNS server of its own.
-        if (servers.isEmpty()) FALLBACK_DNS.forEach { servers += InetAddress.getByName(it) }
-        return servers.distinct()
+        // IPv4 first: an IPv6 server on a network with broken IPv6 would stall every lookup for the full timeout.
+        val ordered = (preferred.sortedBy { it is Inet6Address } + others.sortedBy { it is Inet6Address }).distinct()
+        // Only if the phone's own DNS servers are unknown.
+        return ordered.ifEmpty { FALLBACK_DNS.map { InetAddress.getByName(it) } }
     }
 
     private fun write(packet: ByteArray) {
@@ -351,12 +440,15 @@ class DnsShieldService : VpnService() {
         const val DEFAULT_LOCK_MINUTES = 30L
         private const val DOMAINS_ASSET = "scam-domains.json"
         private const val MAX_PACKET = 32767
-        private const val UPSTREAM_TIMEOUT_MS = 4000
+        private const val UPSTREAM_TIMEOUT_MS = 2500
         private const val SAVE_INTERVAL_MS = 10_000L
         private const val MONITOR_INTERVAL_MS = 60_000L
         private const val REDIRECT_WINDOW_MS = 20_000L
         private val FALLBACK_DNS = listOf("1.1.1.1", "8.8.8.8")
         private const val TAG = "SatarkShield"
+        private const val CHANNEL_ID = "satark_shield"
+        /** Must differ from SatarkOverlayService's id (4242): both run in the same process. */
+        private const val NOTIFICATION_ID = 4343
         private const val PREFS = "satark.shield"
         private const val PREF_ENABLED = "enabled"
         private const val PREF_AUTO_LOCK = "autoLock"
@@ -391,13 +483,27 @@ class DnsShieldService : VpnService() {
 
         fun installedRemoteAccessApps(context: Context): List<String> = RemoteAccessMonitor.installed(context)
 
+        /** Private DNS set to a named provider: Android sends lookups there directly, so they skip the shield. */
+        fun privateDnsBypass(context: Context): Boolean = try {
+            Settings.Global.getString(context.contentResolver, "private_dns_mode") == "hostname"
+        } catch (_: Exception) {
+            false
+        }
+
         /** True once the user has allowed Satark's VPN (Android asks only the first time). */
         fun hasPermission(context: Context) = VpnService.prepare(context) == null
 
         fun start(context: Context, action: String, minutes: Long? = null) {
             val intent = Intent(context, DnsShieldService::class.java).setAction(action)
             minutes?.let { intent.putExtra(EXTRA_MINUTES, it) }
-            context.startService(intent)
+            // A foreground start: Android allows it for the active VPN app even from the
+            // background, and refuses a plain startService once the screen is off.
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.startForegroundService(intent) else context.startService(intent)
+            } catch (error: Exception) {
+                Log.w(TAG, "could not start the shield", error)
+                lastError = "Android did not let the web shield start. Open Satark and try again."
+            }
         }
 
         /**
@@ -434,6 +540,10 @@ class DnsShieldService : VpnService() {
                 .put("blocked", log.blocked)
                 .put("appIdentification", Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
                 .put("threatFeed", ThreatFeed.status(context))
+                .put("privateDnsBypass", privateDnsBypass(context))
+                // "Block connections without VPN" cuts off every app: only DNS goes through this tunnel.
+                .put("lockdown", service != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && service.isLockdownEnabled())
+                .put("alwaysOn", service != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && service.isAlwaysOn())
                 .put("error", lastError ?: JSONObject.NULL)
         }
     }

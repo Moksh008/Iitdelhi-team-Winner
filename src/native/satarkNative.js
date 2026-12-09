@@ -41,6 +41,19 @@ export const SatarkNative = {
    */
   pickRecording: () => (plugin ? plugin.pickRecording() : unavailable()),
 
+  // ---- Warn before answering (Android 10+ call screening) ----
+  /** { supported, enabled } */
+  getCallScreening: () => (plugin ? plugin.getCallScreening() : Promise.resolve({ supported: false, enabled: false })),
+  /** Android asks the user: { status: 'enabled' | 'denied' | 'unsupported' } */
+  requestCallScreening: () => (plugin ? plugin.requestCallScreening() : unavailable()),
+  /** { kind, mobile, level, title, detail, feed } — see src/engine/callerCheck.js for the web version. */
+  checkNumber: options => (plugin ? plugin.checkNumber(options) : unavailable()),
+  /** Verdict for the call that rang in the last 2 hours: { caller } (null if none). */
+  getLastCaller: () => (plugin ? plugin.getLastCaller() : Promise.resolve({ caller: null })),
+
+  /** Text shared to Satark from another app ("Check with Satark"): { text } or {}. Taken once. */
+  takeSharedText: () => (plugin ? plugin.takeSharedText() : Promise.resolve({})),
+
   /** Alert the overlay asked the app to open in full (or null). */
   takePendingAlert: () => (plugin ? plugin.takePendingAlert() : Promise.resolve({ alert: null })),
 

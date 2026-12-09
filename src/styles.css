@@ -994,3 +994,49 @@ a {
   flex-direction: column;
   gap: 6px;
 }
+
+/* ---------- Itemised report under a check result ---------- */
+/* Shown inside the red alert banner and the amber low-risk notice; labels stay inline there. */
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.report p,
+.alert-banner .report p {
+  margin: 0;
+  color: inherit;
+  font-size: 0.82rem;
+}
+
+.report strong,
+.alert-banner .report strong {
+  display: inline;
+  font-size: inherit;
+}
+
+.report .list {
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.alert-banner .report,
+.alert-banner .report .muted {
+  color: #7f1d1d;
+}
+
+/* Scam of the week: arrows stay beside the share button. */
+.tip-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.tip-nav > .btn {
+  flex: 0 0 48px;
+}
+
+.tip-nav > .btn-primary {
+  flex: 1 1 auto;
+}

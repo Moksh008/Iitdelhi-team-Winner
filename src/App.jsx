@@ -112,6 +112,28 @@ export default function App() {
     };
   }, [checkPendingAlert]);
 
+  // A message shared to Satark from WhatsApp, SMS, e-mail... ("Check with Satark")
+  // opens the message check on the Calls tab and is checked straight away.
+  const [shared, setShared] = useState(null);
+  const takeShared = useCallback(() => {
+    if (!isNativeApp) return;
+    SatarkNative.takeSharedText()
+      .then(result => {
+        if (!result?.text) return;
+        setAlertState(null);
+        setTab('calls');
+        setShared({ text: result.text, at: Date.now() });
+      })
+      .catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    takeShared();
+    let listener;
+    SatarkNative.addListener('sharedText', takeShared).then(handle => { listener = handle; });
+    return () => listener?.remove();
+  }, [takeShared]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [tab, alert]);
@@ -143,7 +165,7 @@ export default function App() {
           <DashboardScreen active={!alert && tab === 'home'} onNavigate={setTab} onEmergency={openChecklist} />
         </div>
         <div className="screen" hidden={Boolean(alert) || tab !== 'calls'}>
-          <HomeScreen engine={engineRef.current} onAlert={setAlert} onCritical={reportCritical} />
+          <HomeScreen engine={engineRef.current} onAlert={setAlert} onCritical={reportCritical} shared={shared} />
         </div>
         <div className="screen" hidden={Boolean(alert) || tab !== 'nearby'}>
           {callPlace ? (

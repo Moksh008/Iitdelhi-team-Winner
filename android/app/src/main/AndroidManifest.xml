@@ -13,8 +13,9 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <!-- Optional (user grants it in Settings): tells when a screen-sharing app is running. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
-    <!-- Added by ONNX Runtime only for its telemetry uploader, which is removed below. -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <!-- The web shield reads the phone's own DNS servers to forward lookups; without it every lookup crashes the app.
+         (ONNX Runtime also asks for it; its telemetry uploader stays removed below.) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Satark never uses the phone's location: the place comes from the call transcript. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
@@ -45,6 +46,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="tel" />
             </intent-filter>
+            <!-- "Share" a message or link from WhatsApp, SMS, e-mail... to Satark to check it on the phone. -->
+            <intent-filter android:label="@string/share_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
 
         </activity>
 
@@ -62,13 +69,43 @@
         <service
             android:name=".DnsShieldService"
             android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="On-device scam link blocking (local VPN) that must keep running after the app is closed" />
             <intent-filter>
                 <action android:name="android.net.VpnService" />
             </intent-filter>
             <meta-data
                 android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
                 android:value="true" />
+        </service>
+
+        <!-- Lets Satark keep hearing the microphone during a phone call once the user
+             switches it on under Settings > Accessibility. Reads no screen content. -->
+        <service
+            android:name=".SatarkAccessibilityService"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- "Warn me before I answer": Android asks this service about incoming calls once the
+             user makes Satark the call-screening app. Satark never blocks a call; it only warns. -->
+        <service
+            android:name=".SatarkCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
         </service>
 
         <!-- ONNX Runtime's AAR registers an HTTP telemetry uploader that starts with

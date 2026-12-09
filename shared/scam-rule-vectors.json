@@ -95,6 +95,31 @@
       "name": "OTP mention alone is a solo advisory",
       "session": ["please read out the otp you just received"],
       "clusters": ["CREDENTIAL"], "category": "advisory", "tier": 1, "score": 0.7
+    },
+    {
+      "name": "digital arrest, Devanagari Hindi",
+      "session": ["मैं सीबीआई से इंस्पेक्टर बोल रहा हूँ, यह बात किसी को मत बताइए और फोन मत काटिए।"],
+      "clusters": ["AUTHORITY", "ISOLATION"], "category": "digital_arrest", "tier": 1, "score": 0.95
+    },
+    {
+      "name": "nukta and chandrabindu spellings match the same terms",
+      "session": ["आपका सिम कार्ड दो घंटे में बंद, फ़ौरन यह करें", "पाँच हज़ार रुपए भेजिए"],
+      "clusters": ["ACCOUNT_THREAT", "PAYMENT_REQUEST", "URGENCY"], "category": "kyc_or_account_block", "tier": 1, "score": 0.8
+    },
+    {
+      "name": "remote access app named in Devanagari",
+      "session": ["प्लेस्टोर से एनीडेस्क डाउनलोड कीजिए"],
+      "clusters": ["REMOTE_ACCESS"], "category": "remote_access", "tier": 1, "score": 0.88
+    },
+    {
+      "name": "family emergency, Devanagari Hindi",
+      "session": ["बेटे का एक्सीडेंट हो गया है, अस्पताल में भर्ती है, जल्दी से बीस हजार रुपये भेज दीजिए"],
+      "clusters": ["EMERGENCY", "PAYMENT_REQUEST", "URGENCY"], "category": "family_emergency", "tier": 1, "score": 0.86
+    },
+    {
+      "name": "benign Devanagari chat stays silent",
+      "session": ["माँ, मैं शाम को सात बजे तक घर पहुँच जाऊँगा, जल्दी खाना मत बनाना"],
+      "clusters": ["URGENCY"], "category": null, "tier": 0, "score": 0.4
     }
   ]
 }

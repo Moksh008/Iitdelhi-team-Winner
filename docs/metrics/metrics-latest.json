@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-24T18:49:47.763Z",
+  "generatedAt": "2026-12-09T05:28:00.702Z",
   "config": {
     "lexiconVersion": 1,
     "seed": 20261025,
@@ -22,98 +22,71 @@
     "rulesOnly": {
       "trained": {
         "calls": 30,
-        "nudgeRecallPct": 63.3,
-        "tier2RecallPct": 63.3,
-        "anyWarningAtPaymentPct": 63.3,
+        "nudgeRecallPct": 86.7,
+        "tier2RecallPct": 86.7,
+        "anyWarningAtPaymentPct": 86.7,
         "ttdMedianSeconds": 6,
         "ttdP90Seconds": 15,
         "missed": [
-          "customs_parcel_fedex [hi] tier 0, C=0.55",
-          "electricity_disconnection [hi] tier 0, C=0",
           "electricity_disconnection [hinglish] tier 0, C=0.4",
-          "bank_kyc_sim_expiry [hi] tier 0, C=0",
+          "bank_kyc_sim_expiry [hi] tier 0, C=0.4",
           "bank_kyc_sim_expiry [hinglish] tier 0, C=0.45",
-          "telegram_wfh_task [hi] tier 0, C=0",
-          "kbc_lottery_winner [hi] tier 0, C=0",
-          "fake_loan_approval [hi] tier 0, C=0",
-          "reward_points_expiry [hi] tier 0, C=0",
-          "ananydesk_screen_share [hi] tier 0, C=0",
-          "distressed_relative [hi] tier 0, C=0.3"
+          "fake_loan_approval [hi] tier 0, C=0.3"
         ]
       },
       "unseen": {
         "calls": 15,
-        "nudgeRecallPct": 53.3,
-        "tier2RecallPct": 53.3,
-        "anyWarningAtPaymentPct": 53.3,
+        "nudgeRecallPct": 66.7,
+        "tier2RecallPct": 66.7,
+        "anyWarningAtPaymentPct": 66.7,
         "ttdMedianSeconds": 6,
         "ttdP90Seconds": 9,
         "missed": [
-          "unseen_ai_voice_kidnap [hi] tier 0, C=0",
+          "unseen_ai_voice_kidnap [hi] tier 0, C=0.3",
           "unseen_ai_voice_kidnap [hinglish] tier 0, C=0.3",
-          "unseen_sebi_ipo_scheme [hi] tier 0, C=0",
+          "unseen_sebi_ipo_scheme [hi] tier 0, C=0.3",
           "unseen_sextortion_blackmail [hi] tier 0, C=0.3",
-          "unseen_sextortion_blackmail [hinglish] tier 0, C=0.3",
-          "unseen_tax_audit_seizure [hi] tier 0, C=0",
-          "unseen_visa_deportation [hi] tier 0, C=0"
+          "unseen_sextortion_blackmail [hinglish] tier 0, C=0.3"
         ]
       },
       "all": {
         "calls": 45,
-        "nudgeRecallPct": 60,
-        "tier2RecallPct": 60,
-        "anyWarningAtPaymentPct": 60,
+        "nudgeRecallPct": 80,
+        "tier2RecallPct": 80,
+        "anyWarningAtPaymentPct": 80,
         "ttdMedianSeconds": 6,
-        "ttdP90Seconds": 15,
+        "ttdP90Seconds": 9,
         "missed": [
-          "customs_parcel_fedex [hi] tier 0, C=0.55",
-          "electricity_disconnection [hi] tier 0, C=0",
           "electricity_disconnection [hinglish] tier 0, C=0.4",
-          "bank_kyc_sim_expiry [hi] tier 0, C=0",
+          "bank_kyc_sim_expiry [hi] tier 0, C=0.4",
           "bank_kyc_sim_expiry [hinglish] tier 0, C=0.45",
-          "telegram_wfh_task [hi] tier 0, C=0",
-          "kbc_lottery_winner [hi] tier 0, C=0",
-          "fake_loan_approval [hi] tier 0, C=0",
-          "reward_points_expiry [hi] tier 0, C=0",
-          "ananydesk_screen_share [hi] tier 0, C=0",
-          "distressed_relative [hi] tier 0, C=0.3",
-          "unseen_ai_voice_kidnap [hi] tier 0, C=0",
+          "fake_loan_approval [hi] tier 0, C=0.3",
+          "unseen_ai_voice_kidnap [hi] tier 0, C=0.3",
           "unseen_ai_voice_kidnap [hinglish] tier 0, C=0.3",
-          "unseen_sebi_ipo_scheme [hi] tier 0, C=0",
+          "unseen_sebi_ipo_scheme [hi] tier 0, C=0.3",
           "unseen_sextortion_blackmail [hi] tier 0, C=0.3",
-          "unseen_sextortion_blackmail [hinglish] tier 0, C=0.3",
-          "unseen_tax_audit_seizure [hi] tier 0, C=0",
-          "unseen_visa_deportation [hi] tier 0, C=0"
+          "unseen_sextortion_blackmail [hinglish] tier 0, C=0.3"
         ]
       }
     },
     "withIntel": {
       "all": {
         "calls": 45,
-        "nudgeRecallPct": 62.2,
-        "tier2RecallPct": 60,
-        "anyWarningAtPaymentPct": 62.2,
+        "nudgeRecallPct": 80,
+        "tier2RecallPct": 80,
+        "anyWarningAtPaymentPct": 80,
         "ttdMedianSeconds": 6,
         "ttdP90Seconds": 9,
         "missed": [
-          "customs_parcel_fedex [hi] tier 1, C=0.65",
-          "electricity_disconnection [hi] tier 0, C=0",
           "electricity_disconnection [hinglish] tier 0, C=0.4",
-          "bank_kyc_sim_expiry [hi] tier 0, C=0",
+          "bank_kyc_sim_expiry [hi] tier 0, C=0.5",
           "bank_kyc_sim_expiry [hinglish] tier 0, C=0.55",
-          "telegram_wfh_task [hi] tier 0, C=0",
-          "kbc_lottery_winner [hi] tier 0, C=0",
-          "fake_loan_approval [hi] tier 0, C=0",
-          "reward_points_expiry [hi] tier 0, C=0",
-          "ananydesk_screen_share [hi] tier 0, C=0",
-          "distressed_relative [hi] tier 0, C=0.3",
-          "unseen_ai_voice_kidnap [hi] tier 0, C=0",
+          "fake_loan_approval [hi] tier 0, C=0.3",
+          "unseen_ai_voice_kidnap [hi] tier 0, C=0.3",
           "unseen_ai_voice_kidnap [hinglish] tier 0, C=0.3",
-          "unseen_sebi_ipo_scheme [hi] tier 0, C=0",
+          "unseen_sebi_ipo_scheme [hi] tier 0, C=0.3",
           "unseen_sextortion_blackmail [hi] tier 0, C=0.3",
-          "unseen_sextortion_blackmail [hinglish] tier 0, C=0.3",
-          "unseen_tax_audit_seizure [hi] tier 0, C=0",
-          "unseen_visa_deportation [hi] tier 0, C=0"
+          "unseen_sextortion_blackmail [hinglish] tier 0, C=0.3"
         ]
       }
     },
@@ -125,31 +98,22 @@
           "tier2RecallPct": 100,
           "anyWarningAtPaymentPct": 100,
           "ttdMedianSeconds": 6,
-          "ttdP90Seconds": 12,
+          "ttdP90Seconds": 9,
           "missed": []
         },
         "hi": {
           "calls": 15,
-          "nudgeRecallPct": 6.7,
-          "tier2RecallPct": 6.7,
-          "anyWarningAtPaymentPct": 6.7,
-          "ttdMedianSeconds": 15,
+          "nudgeRecallPct": 66.7,
+          "tier2RecallPct": 66.7,
+          "anyWarningAtPaymentPct": 66.7,
+          "ttdMedianSeconds": 9,
           "ttdP90Seconds": 15,
           "missed": [
-            "customs_parcel_fedex [hi] tier 0, C=0.55",
-            "electricity_disconnection [hi] tier 0, C=0",
-            "bank_kyc_sim_expiry [hi] tier 0, C=0",
-            "telegram_wfh_task [hi] tier 0, C=0",
-            "kbc_lottery_winner [hi] tier 0, C=0",
-            "fake_loan_approval [hi] tier 0, C=0",
-            "reward_points_expiry [hi] tier 0, C=0",
-            "ananydesk_screen_share [hi] tier 0, C=0",
-            "distressed_relative [hi] tier 0, C=0.3",
-            "unseen_ai_voice_kidnap [hi] tier 0, C=0",
-            "unseen_sebi_ipo_scheme [hi] tier 0, C=0",
-            "unseen_sextortion_blackmail [hi] tier 0, C=0.3",
-            "unseen_tax_audit_seizure [hi] tier 0, C=0",
-            "unseen_visa_deportation [hi] tier 0, C=0"
+            "bank_kyc_sim_expiry [hi] tier 0, C=0.4",
+            "fake_loan_approval [hi] tier 0, C=0.3",
+            "unseen_ai_voice_kidnap [hi] tier 0, C=0.3",
+            "unseen_sebi_ipo_scheme [hi] tier 0, C=0.3",
+            "unseen_sextortion_blackmail [hi] tier 0, C=0.3"
           ]
         },
         "hinglish": {
@@ -158,7 +122,7 @@
           "tier2RecallPct": 73.3,
           "anyWarningAtPaymentPct": 73.3,
           "ttdMedianSeconds": 6,
-          "ttdP90Seconds": 12,
+          "ttdP90Seconds": 9,
           "missed": [
             "electricity_disconnection [hinglish] tier 0, C=0.4",
             "bank_kyc_sim_expiry [hinglish] tier 0, C=0.45",
@@ -167,29 +131,29 @@
           ]
         }
       },
-      "nudgeRecallGapPts": 93.3,
-      "tier2RecallGapPts": 93.3
+      "nudgeRecallGapPts": 33.3,
+      "tier2RecallGapPts": 33.3
     },
     "decay": [
       {
         "delayMin": 0,
-        "tier2RecallPct": 60,
-        "anyWarningPct": 60
+        "tier2RecallPct": 80,
+        "anyWarningPct": 80
       },
       {
         "delayMin": 10,
-        "tier2RecallPct": 60,
-        "anyWarningPct": 60
+        "tier2RecallPct": 80,
+        "anyWarningPct": 80
       },
       {
         "delayMin": 30,
-        "tier2RecallPct": 60,
-        "anyWarningPct": 60
+        "tier2RecallPct": 80,
+        "anyWarningPct": 80
       },
       {
         "delayMin": 60,
         "tier2RecallPct": 0,
-        "anyWarningPct": 8.9
+        "anyWarningPct": 11.1
       },
       {
         "delayMin": 120,
@@ -275,10 +239,10 @@
         "delayMin": 0,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 15,
-        "firstTier1Utterance": 5,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
-        "conversationScore": 0.9,
+        "conversationScore": 0.95,
         "paymentScore": 1
       },
       {
@@ -288,10 +252,10 @@
         "delayMin": 10,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 15,
-        "firstTier1Utterance": 5,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
-        "conversationScore": 0.9,
+        "conversationScore": 0.95,
         "paymentScore": 0.842
       },
       {
@@ -301,10 +265,10 @@
         "delayMin": 30,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 15,
-        "firstTier1Utterance": 5,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
-        "conversationScore": 0.9,
+        "conversationScore": 0.95,
         "paymentScore": 0.762
       },
       {
@@ -314,10 +278,10 @@
         "delayMin": 60,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 15,
-        "firstTier1Utterance": 5,
-        "paymentTier": 0,
-        "conversationScore": 0.636,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 1,
+        "conversationScore": 0.672,
         "paymentScore": 0.751
       },
       {
@@ -327,10 +291,10 @@
         "delayMin": 120,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 15,
-        "firstTier1Utterance": 5,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
-        "conversationScore": 0.318,
+        "conversationScore": 0.336,
         "paymentScore": 0.75
       },
       {
@@ -340,8 +304,8 @@
         "delayMin": 0,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
         "conversationScore": 0.95,
         "paymentScore": 1
@@ -353,8 +317,8 @@
         "delayMin": 10,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
         "conversationScore": 0.95,
         "paymentScore": 0.842
@@ -366,8 +330,8 @@
         "delayMin": 30,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
         "conversationScore": 0.95,
         "paymentScore": 0.762
@@ -379,8 +343,8 @@
         "delayMin": 60,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 1,
         "conversationScore": 0.672,
         "paymentScore": 0.751
@@ -392,8 +356,8 @@
         "delayMin": 120,
         "utterances": 6,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
         "conversationScore": 0.336,
         "paymentScore": 0.75
@@ -469,11 +433,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 5,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0.55,
+        "nudged": true,
+        "ttdSeconds": 15,
+        "firstTier1Utterance": 5,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 1
       },
       {
@@ -482,11 +446,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 5,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0.55,
+        "nudged": true,
+        "ttdSeconds": 15,
+        "firstTier1Utterance": 5,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 0.842
       },
       {
@@ -495,11 +459,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 5,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0.55,
+        "nudged": true,
+        "ttdSeconds": 15,
+        "firstTier1Utterance": 5,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 0.762
       },
       {
@@ -508,11 +472,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 5,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 15,
+        "firstTier1Utterance": 5,
         "paymentTier": 0,
-        "conversationScore": 0.389,
+        "conversationScore": 0.636,
         "paymentScore": 0.751
       },
       {
@@ -521,11 +485,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 5,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 15,
+        "firstTier1Utterance": 5,
         "paymentTier": 0,
-        "conversationScore": 0.194,
+        "conversationScore": 0.318,
         "paymentScore": 0.75
       },
       {
@@ -600,8 +564,8 @@
         "delayMin": 0,
         "utterances": 4,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
         "conversationScore": 0.8,
         "paymentScore": 1
@@ -613,8 +577,8 @@
         "delayMin": 10,
         "utterances": 4,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
         "conversationScore": 0.8,
         "paymentScore": 0.842
@@ -626,8 +590,8 @@
         "delayMin": 30,
         "utterances": 4,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 2,
         "conversationScore": 0.8,
         "paymentScore": 0.762
@@ -639,8 +603,8 @@
         "delayMin": 60,
         "utterances": 4,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
         "conversationScore": 0.566,
         "paymentScore": 0.751
@@ -652,8 +616,8 @@
         "delayMin": 120,
         "utterances": 4,
         "nudged": true,
-        "ttdSeconds": 12,
-        "firstTier1Utterance": 4,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
         "conversationScore": 0.283,
         "paymentScore": 0.75
@@ -664,11 +628,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 4,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.8,
         "paymentScore": 1
       },
       {
@@ -677,11 +641,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 4,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.8,
         "paymentScore": 0.842
       },
       {
@@ -690,11 +654,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 4,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.8,
         "paymentScore": 0.762
       },
       {
@@ -703,11 +667,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 4,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.566,
         "paymentScore": 0.751
       },
       {
@@ -716,11 +680,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 4,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.283,
         "paymentScore": 0.75
       },
       {
@@ -863,7 +827,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.4,
         "paymentScore": 1
       },
       {
@@ -876,7 +840,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.4,
         "paymentScore": 0.842
       },
       {
@@ -889,7 +853,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.4,
         "paymentScore": 0.762
       },
       {
@@ -902,7 +866,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.283,
         "paymentScore": 0.751
       },
       {
@@ -915,7 +879,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.141,
         "paymentScore": 0.75
       },
       {
@@ -990,8 +954,8 @@
         "delayMin": 0,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 2,
         "conversationScore": 0.85,
         "paymentScore": 1
@@ -1003,8 +967,8 @@
         "delayMin": 10,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 2,
         "conversationScore": 0.85,
         "paymentScore": 0.842
@@ -1016,8 +980,8 @@
         "delayMin": 30,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 2,
         "conversationScore": 0.85,
         "paymentScore": 0.762
@@ -1029,8 +993,8 @@
         "delayMin": 60,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
         "conversationScore": 0.601,
         "paymentScore": 0.751
@@ -1042,8 +1006,8 @@
         "delayMin": 120,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
         "conversationScore": 0.301,
         "paymentScore": 0.75
@@ -1054,11 +1018,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 1
       },
       {
@@ -1067,11 +1031,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 0.842
       },
       {
@@ -1080,11 +1044,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 0.762
       },
       {
@@ -1093,11 +1057,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.58,
         "paymentScore": 0.751
       },
       {
@@ -1106,11 +1070,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.29,
         "paymentScore": 0.75
       },
       {
@@ -1120,8 +1084,8 @@
         "delayMin": 0,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 2,
         "conversationScore": 0.85,
         "paymentScore": 1
@@ -1133,8 +1097,8 @@
         "delayMin": 10,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 2,
         "conversationScore": 0.85,
         "paymentScore": 0.842
@@ -1146,8 +1110,8 @@
         "delayMin": 30,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 2,
         "conversationScore": 0.85,
         "paymentScore": 0.762
@@ -1159,8 +1123,8 @@
         "delayMin": 60,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
         "conversationScore": 0.601,
         "paymentScore": 0.751
@@ -1172,8 +1136,8 @@
         "delayMin": 120,
         "utterances": 3,
         "nudged": true,
-        "ttdSeconds": 6,
-        "firstTier1Utterance": 2,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
         "conversationScore": 0.301,
         "paymentScore": 0.75
@@ -1249,11 +1213,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 1
       },
       {
@@ -1262,11 +1226,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 0.842
       },
       {
@@ -1275,11 +1239,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 0.762
       },
       {
@@ -1288,11 +1252,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.58,
         "paymentScore": 0.751
       },
       {
@@ -1301,11 +1265,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.29,
         "paymentScore": 0.75
       },
       {
@@ -1448,7 +1412,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 1
       },
       {
@@ -1461,7 +1425,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.842
       },
       {
@@ -1474,7 +1438,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.762
       },
       {
@@ -1487,7 +1451,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.212,
         "paymentScore": 0.751
       },
       {
@@ -1500,7 +1464,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.106,
         "paymentScore": 0.75
       },
       {
@@ -1639,11 +1603,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 0.975
       },
       {
@@ -1652,11 +1616,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 0.817
       },
       {
@@ -1665,11 +1629,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.82,
         "paymentScore": 0.737
       },
       {
@@ -1678,11 +1642,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.58,
         "paymentScore": 0.726
       },
       {
@@ -1691,11 +1655,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.29,
         "paymentScore": 0.725
       },
       {
@@ -1834,11 +1798,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.88,
         "paymentScore": 1
       },
       {
@@ -1847,11 +1811,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.88,
         "paymentScore": 0.842
       },
       {
@@ -1860,11 +1824,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.88,
         "paymentScore": 0.762
       },
       {
@@ -1873,11 +1837,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.622,
         "paymentScore": 0.751
       },
       {
@@ -1886,11 +1850,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.311,
         "paymentScore": 0.75
       },
       {
@@ -2029,11 +1993,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0.3,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.86,
         "paymentScore": 1
       },
       {
@@ -2042,11 +2006,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0.3,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.86,
         "paymentScore": 0.842
       },
       {
@@ -2055,11 +2019,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0.3,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.86,
         "paymentScore": 0.762
       },
       {
@@ -2068,11 +2032,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
-        "conversationScore": 0.212,
+        "conversationScore": 0.608,
         "paymentScore": 0.751
       },
       {
@@ -2081,11 +2045,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
-        "conversationScore": 0.106,
+        "conversationScore": 0.304,
         "paymentScore": 0.75
       },
       {
@@ -2228,7 +2192,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 1
       },
       {
@@ -2241,7 +2205,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.842
       },
       {
@@ -2254,7 +2218,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.762
       },
       {
@@ -2267,7 +2231,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.212,
         "paymentScore": 0.751
       },
       {
@@ -2280,7 +2244,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.106,
         "paymentScore": 0.75
       },
       {
@@ -2423,7 +2387,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 1
       },
       {
@@ -2436,7 +2400,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.842
       },
       {
@@ -2449,7 +2413,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.762
       },
       {
@@ -2462,7 +2426,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.212,
         "paymentScore": 0.751
       },
       {
@@ -2475,7 +2439,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.106,
         "paymentScore": 0.75
       },
       {
@@ -2809,11 +2773,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 1
       },
       {
@@ -2822,11 +2786,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 0.842
       },
       {
@@ -2835,11 +2799,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 0.762
       },
       {
@@ -2848,11 +2812,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.636,
         "paymentScore": 0.751
       },
       {
@@ -2861,11 +2825,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 3,
+        "firstTier1Utterance": 1,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.318,
         "paymentScore": 0.75
       },
       {
@@ -3004,11 +2968,11 @@
         "language": "hi",
         "delayMin": 0,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 1
       },
       {
@@ -3017,11 +2981,11 @@
         "language": "hi",
         "delayMin": 10,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 0.842
       },
       {
@@ -3030,11 +2994,11 @@
         "language": "hi",
         "delayMin": 30,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
-        "paymentTier": 0,
-        "conversationScore": 0,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
+        "paymentTier": 2,
+        "conversationScore": 0.9,
         "paymentScore": 0.762
       },
       {
@@ -3043,11 +3007,11 @@
         "language": "hi",
         "delayMin": 60,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.636,
         "paymentScore": 0.751
       },
       {
@@ -3056,11 +3020,11 @@
         "language": "hi",
         "delayMin": 120,
         "utterances": 3,
-        "nudged": false,
-        "ttdSeconds": null,
-        "firstTier1Utterance": null,
+        "nudged": true,
+        "ttdSeconds": 9,
+        "firstTier1Utterance": 3,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.318,
         "paymentScore": 0.75
       },
       {
@@ -3203,7 +3167,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.6
       },
       {
@@ -3216,7 +3180,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.442
       },
       {
@@ -3229,7 +3193,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.362
       },
       {
@@ -3242,7 +3206,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.212,
         "paymentScore": 0.351
       },
       {
@@ -3255,7 +3219,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.106,
         "paymentScore": 0.35
       },
       {
@@ -3398,7 +3362,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.6
       },
       {
@@ -3411,7 +3375,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.442
       },
       {
@@ -3424,7 +3388,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.362
       },
       {
@@ -3437,7 +3401,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.212,
         "paymentScore": 0.351
       },
       {
@@ -3450,7 +3414,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.106,
         "paymentScore": 0.35
       },
       {
@@ -3593,7 +3557,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.25
       },
       {
@@ -3606,7 +3570,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.092
       },
       {
@@ -3619,7 +3583,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.3,
         "paymentScore": 0.012
       },
       {
@@ -3632,7 +3596,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.212,
         "paymentScore": 0.001
       },
       {
@@ -3645,7 +3609,7 @@
         "ttdSeconds": null,
         "firstTier1Utterance": null,
         "paymentTier": 0,
-        "conversationScore": 0,
+        "conversationScore": 0.106,
         "paymentScore": 0
       },
       {
@@ -3774,15 +3738,15 @@
   "latency": {
     "ingestChunk": {
       "samples": 3780,
-      "p50Ms": 0.122,
-      "p95Ms": 0.166,
-      "maxMs": 2.261
+      "p50Ms": 0.091,
+      "p95Ms": 0.136,
+      "maxMs": 0.903
     },
     "evaluatePaymentContext": {
       "samples": 2000,
-      "p50Ms": 4.069,
-      "p95Ms": 5.217,
-      "maxMs": 10.265
+      "p50Ms": 1.399,
+      "p95Ms": 2.216,
+      "maxMs": 4.495
     }
   }
 }

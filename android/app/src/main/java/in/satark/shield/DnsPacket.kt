@@ -95,6 +95,9 @@ object DnsPacket {
         return out
     }
 
+    /** "Server failure": none of the phone's DNS servers answered; apps retry on their own instead of waiting. */
+    fun servfail(query: ByteArray): ByteArray = nxdomain(query).also { it[3] = (0x80 or 0x02).toByte() }
+
     private fun questionEnd(dns: ByteArray): Int {
         var i = 12
         while (i < dns.size && dns[i].toInt() != 0) i += 1 + (dns[i].toInt() and 0xFF)
