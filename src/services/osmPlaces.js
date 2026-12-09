@@ -23,42 +23,78 @@ const OVERPASS_URLS = [
   'https://overpass.private.coffee/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
 ];
-const CACHE_PREFIX = 'satark.osm.v1:';
+const CACHE_PREFIX = 'satark.osm.v2:';
 const GEOCODE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const PLACES_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 60;
-export const MAX_RESULTS = 5;
+export const MAX_RESULTS = 10;
+// "New": added to OpenStreetMap within this many months, or opened (start_date) within NEW_OPENED_MONTHS.
+export const NEW_ADDED_MONTHS = 12;
+export const NEW_OPENED_MONTHS = 24;
 
 export const PLACE_CATEGORIES = [
+  // Help for checking a caller's story.
   {
-    id: 'shop', label: 'Shops & businesses',
-    selectors: ['nwr["shop"]["name"]', 'nwr["craft"]["name"]'],
-    fallback: { q: ['supermarket', 'bakery', 'hardware', 'department store'], accept: r => r.category === 'shop' || r.category === 'craft' },
-  },
-  {
-    id: 'hospital', label: 'Hospitals & clinics',
+    id: 'hospital', label: 'Hospitals & clinics', kind: 'help',
     selectors: ['nwr["amenity"~"^(hospital|clinic|doctors)$"]["name"]', 'nwr["healthcare"~"^(hospital|clinic|centre)$"]["name"]'],
     fallback: { q: ['hospital', 'clinic'], accept: r => ['hospital', 'clinic', 'doctors'].includes(r.type) },
   },
   {
-    id: 'pharmacy', label: 'Pharmacies',
+    id: 'pharmacy', label: 'Pharmacies', kind: 'help',
     selectors: ['nwr["amenity"="pharmacy"]["name"]', 'nwr["shop"="chemist"]["name"]', 'nwr["healthcare"="pharmacy"]["name"]'],
     fallback: { q: ['pharmacy', 'chemist'], accept: r => ['pharmacy', 'chemist'].includes(r.type) },
   },
   {
-    id: 'police', label: 'Police stations',
+    id: 'police', label: 'Police stations', kind: 'help',
     selectors: ['nwr["amenity"="police"]["name"]'],
     fallback: { q: ['police'], accept: r => r.type === 'police' },
   },
   {
-    id: 'cybercrime', label: 'Cybercrime police',
+    id: 'cybercrime', label: 'Cybercrime police', kind: 'help',
     selectors: ['nwr["amenity"="police"]["name"~"cyber",i]', 'nwr["office"="government"]["name"~"cyber",i]'],
     fallback: { q: ['cyber police'], accept: r => /cyber/i.test(r.name || '') },
   },
   {
-    id: 'bank', label: 'Banks',
+    id: 'bank', label: 'Banks', kind: 'help',
     selectors: ['nwr["amenity"="bank"]["name"]', 'nwr["office"="financial"]["name"]'],
     fallback: { q: ['bank'], accept: r => r.type === 'bank' || r.type === 'financial' },
+  },
+  // Local businesses.
+  {
+    id: 'grocery', label: 'Grocery', kind: 'business',
+    selectors: ['nwr["shop"~"^(supermarket|convenience|greengrocer|grocery|general|kiosk)$"]["name"]'],
+    fallback: { q: ['supermarket', 'convenience store', 'grocery'], accept: r => ['supermarket', 'convenience', 'greengrocer', 'grocery', 'general'].includes(r.type) },
+  },
+  {
+    id: 'restaurant', label: 'Restaurants', kind: 'business',
+    selectors: ['nwr["amenity"~"^(restaurant|fast_food|food_court)$"]["name"]'],
+    fallback: { q: ['restaurant', 'fast food'], accept: r => ['restaurant', 'fast_food', 'food_court'].includes(r.type) },
+  },
+  {
+    id: 'cafe', label: 'Cafes', kind: 'business',
+    selectors: ['nwr["amenity"="cafe"]["name"]', 'nwr["shop"~"^(tea|coffee)$"]["name"]'],
+    fallback: { q: ['cafe', 'coffee'], accept: r => ['cafe', 'tea', 'coffee'].includes(r.type) },
+  },
+  {
+    id: 'mall', label: 'Malls & markets', kind: 'business',
+    selectors: ['nwr["shop"~"^(mall|department_store)$"]["name"]', 'nwr["amenity"="marketplace"]["name"]'],
+    fallback: { q: ['mall', 'market'], accept: r => ['mall', 'department_store', 'marketplace'].includes(r.type) },
+  },
+  {
+    id: 'electronics', label: 'Electronics & mobiles', kind: 'business',
+    selectors: ['nwr["shop"~"^(electronics|mobile_phone|computer|appliance)$"]["name"]'],
+    fallback: { q: ['electronics', 'mobile phone shop'], accept: r => ['electronics', 'mobile_phone', 'computer', 'appliance'].includes(r.type) },
+  },
+  {
+    id: 'shop', label: 'All shops', kind: 'business',
+    selectors: ['nwr["shop"]["name"]', 'nwr["craft"]["name"]'],
+    fallback: { q: ['supermarket', 'bakery', 'hardware', 'department store'], accept: r => r.category === 'shop' || r.category === 'craft' },
+  },
+  {
+    // Shops, food and services; searched with "new only" (see searchNearby).
+    id: 'new', label: 'New places', kind: 'business', newOnly: true,
+    selectors: ['nwr["shop"]["name"]', 'nwr["amenity"~"^(restaurant|cafe|fast_food|pharmacy|clinic|doctors|bank)$"]["name"]', 'nwr["craft"]["name"]'],
+    fallback: { q: ['shop'], accept: r => r.category === 'shop' },
   },
 ];
 
@@ -270,10 +306,101 @@ export function categorySearchUrl(categoryLabel, locality) {
   return contactSearchUrl(`${categoryLabel} near`, locality).replace('near%2C%20', 'near%20');
 }
 
-function buildQuery(category, lat, lon, radiusM) {
+const MONTH_MS = 30.44 * 24 * 60 * 60 * 1000;
+
+/**
+ * Overpass query. With `newerThan` (ISO date) only places created or edited since
+ * then are returned; `meta` adds each place's version and last-edit time.
+ */
+export function buildQuery(category, lat, lon, radiusM, newerThan = null) {
   const around = `(around:${Math.round(radiusM)},${lat.toFixed(6)},${lon.toFixed(6)})`;
-  const body = category.selectors.map(selector => `${selector}${around};`).join('');
-  return `[out:json][timeout:12];(${body});out center tags 80;`;
+  const newer = newerThan ? `(newer:"${newerThan}")` : '';
+  const body = category.selectors.map(selector => `${selector}${newer}${around};`).join('');
+  return `[out:json][timeout:15];(${body});out center tags meta 250;`;
+}
+
+const humanize = value => String(value || '').replace(/_/g, ' ').replace(/;.*$/, '').replace(/^\w/, c => c.toUpperCase());
+
+/** "Supermarket", "Restaurant · north indian", "Mobile phone" — from the place's own tags. */
+export function typeLabel(tags) {
+  const base = tags.shop ? humanize(tags.shop) : tags.amenity ? humanize(tags.amenity)
+    : tags.healthcare ? humanize(tags.healthcare) : tags.craft ? humanize(tags.craft) : tags.office ? humanize(tags.office) : '';
+  const cuisine = tags.cuisine ? humanize(tags.cuisine).toLowerCase() : '';
+  return [base, cuisine].filter(Boolean).join(' · ');
+}
+
+/** start_date / opening_date such as "2025", "2025-03" or "2025-03-14" -> { text, time } (start of that period). */
+export function parseOsmDate(value) {
+  const match = String(value || '').match(/^~?(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+  if (!match) return null;
+  const time = Date.UTC(Number(match[1]), match[2] ? Number(match[2]) - 1 : 0, match[3] ? Number(match[3]) : 1);
+  return Number.isFinite(time) ? { text: match[0].replace(/^~/, ''), time } : null;
+}
+
+/**
+ * What OpenStreetMap says about how new a place is. Two different facts, never mixed:
+ *  - opened: an opening date a mapper entered (start_date / opening_date),
+ *  - added:  the date the place was added to the map (only known while the
+ *            place is still at version 1). Being added recently does NOT mean
+ *            the business opened recently.
+ */
+export function newness(element, now = Date.now()) {
+  const tags = element.tags || {};
+  const opened = parseOsmDate(tags.start_date || tags.opening_date);
+  const added = element.version === 1 && element.timestamp ? Date.parse(element.timestamp) : null;
+  const openedRecently = Boolean(opened && opened.time <= now && now - opened.time <= NEW_OPENED_MONTHS * MONTH_MS);
+  const addedRecently = Boolean(added && now - added <= NEW_ADDED_MONTHS * MONTH_MS);
+  return {
+    openedDate: opened?.text || null,
+    openedTime: opened?.time ?? null,
+    addedDate: added ? new Date(added).toISOString().slice(0, 10) : null,
+    addedTime: added,
+    isNew: openedRecently || addedRecently,
+    newKind: openedRecently ? 'opened' : addedRecently ? 'added' : null,
+  };
+}
+
+/** One OSM element as a place card, or null if it has no name or position. */
+export function toPlace(element, category, center, locality = '', now = Date.now()) {
+  const tags = element.tags || {};
+  const plat = element.lat ?? element.center?.lat;
+  const plon = element.lon ?? element.center?.lon;
+  if (!tags.name || plat == null || plon == null) return null;
+  const placeLocality = tags['addr:city'] || tags['addr:suburb'] || tags['addr:district'] || locality;
+  return {
+    id: `${element.type}/${element.id}`,
+    name: tags.name,
+    category: category.label,
+    type: typeLabel(tags),
+    lat: plat,
+    lon: plon,
+    distanceKm: Math.round(distanceKm(center.lat, center.lon, plat, plon) * 10) / 10,
+    address: formatAddress(tags),
+    // Community-edited OSM data: shown as "listed on OpenStreetMap", never as verified.
+    osmPhone: tags.phone || tags['contact:phone'] || tags['phone:mobile'] || '',
+    osmWebsite: tags.website || tags['contact:website'] || '',
+    openingHours: tags.opening_hours || '',
+    ...newness(element, now),
+    searchUrl: contactSearchUrl(tags.name, placeLocality),
+    directionsUrl: `https://www.openstreetmap.org/directions?to=${plat.toFixed(6)}%2C${plon.toFixed(6)}`,
+    osmUrl: `https://www.openstreetmap.org/${element.type}/${element.id}`,
+  };
+}
+
+/** Removes duplicates and places beyond the radius; nearest first, or newest first for "new" searches. */
+export function rankPlaces(places, radiusKm, newOnly = false) {
+  const seen = new Set();
+  const kept = places.filter(place => {
+    if (!place) return false;
+    const key = `${place.name.toLowerCase()}|${place.lat.toFixed(4)}|${place.lon.toFixed(4)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return place.distanceKm <= radiusKm && (!newOnly || place.isNew);
+  });
+  const date = place => Math.max(place.newKind === 'opened' ? place.openedTime : 0, place.newKind === 'added' ? place.addedTime : 0);
+  return kept
+    .sort((a, b) => (newOnly ? date(b) - date(a) || a.distanceKm - b.distanceKm : a.distanceKm - b.distanceKm))
+    .slice(0, MAX_RESULTS);
 }
 
 async function nominatimCategorySearch(category, lat, lon, radiusM) {
@@ -312,6 +439,9 @@ async function nominatimCategorySearch(category, lat, lon, radiusM) {
         lon: Number(result.lon),
         tags: {
           name: result.name,
+          // e.g. shop=supermarket, so the card can say what kind of place it is.
+          ...(result.category && result.type ? { [result.category]: result.type } : {}),
+          opening_hours: extra.opening_hours,
           'addr:housenumber': address.house_number,
           'addr:street': address.road,
           'addr:suburb': address.suburb || address.neighbourhood,
@@ -328,17 +458,19 @@ async function nominatimCategorySearch(category, lat, lon, radiusM) {
  * Finds up to MAX_RESULTS named places of one category near a point,
  * sorted by straight-line distance.
  */
-export async function searchNearby({ lat, lon, categoryId, radiusKm, locality = '' }) {
+export async function searchNearby({ lat, lon, categoryId, radiusKm, locality = '', newOnly = false }) {
   const category = PLACE_CATEGORIES.find(item => item.id === categoryId);
   if (!category) throw new Error(`Unknown category ${categoryId}`);
   const radiusM = Math.min(Math.max(radiusKm, 0.5), 20) * 1000;
+  const onlyNew = newOnly || Boolean(category.newOnly);
   // ~110 m grid so nearby repeat searches reuse the cache instead of hitting Overpass again.
-  const key = `places:${categoryId}:${lat.toFixed(3)}:${lon.toFixed(3)}:${radiusM}`;
+  const key = `places:${categoryId}:${onlyNew ? 'new:' : ''}${lat.toFixed(3)}:${lon.toFixed(3)}:${radiusM}`;
   const cached = cacheGet(key);
   if (cached) return { ...cached, fromCache: true };
 
   return dedupe(key, async () => {
-    const query = buildQuery(category, lat, lon, radiusM);
+    const newerThan = onlyNew ? new Date(Date.now() - NEW_OPENED_MONTHS * MONTH_MS).toISOString().slice(0, 10) + 'T00:00:00Z' : null;
+    const query = buildQuery(category, lat, lon, radiusM, newerThan);
     let payload = null;
     let lastError = new Error('Request timed out');
     if (Date.now() >= overpassDownUntil) {
@@ -373,40 +505,11 @@ export async function searchNearby({ lat, lon, categoryId, radiusKm, locality = 
       }
     }
 
-    const seen = new Set();
-    const places = elements
-      .map(element => {
-        const tags = element.tags || {};
-        const plat = element.lat ?? element.center?.lat;
-        const plon = element.lon ?? element.center?.lon;
-        if (!tags.name || plat == null || plon == null) return null;
-        const placeLocality = tags['addr:city'] || tags['addr:suburb'] || tags['addr:district'] || locality;
-        return {
-          id: `${element.type}/${element.id}`,
-          name: tags.name,
-          category: category.label,
-          lat: plat,
-          lon: plon,
-          distanceKm: Math.round(distanceKm(lat, lon, plat, plon) * 10) / 10,
-          address: formatAddress(tags),
-          // Community-edited OSM data: shown as "listed on OpenStreetMap", never as verified.
-          osmPhone: tags.phone || tags['contact:phone'] || tags['phone:mobile'] || '',
-          osmWebsite: tags.website || tags['contact:website'] || '',
-          searchUrl: contactSearchUrl(tags.name, placeLocality),
-          osmUrl: `https://www.openstreetmap.org/${element.type}/${element.id}`,
-        };
-      })
-      .filter(Boolean)
-      .filter(place => {
-        const dedupeKey = `${place.name.toLowerCase()}|${place.lat.toFixed(4)}|${place.lon.toFixed(4)}`;
-        if (seen.has(dedupeKey)) return false;
-        seen.add(dedupeKey);
-        return place.distanceKm <= radiusM / 1000;
-      })
-      .sort((a, b) => a.distanceKm - b.distanceKm)
-      .slice(0, MAX_RESULTS);
+    const center = { lat, lon };
+    const places = rankPlaces(elements.map(element => toPlace(element, category, center, locality)), radiusM / 1000, onlyNew);
 
-    const value = { places, source, retrievedAt: new Date().toISOString() };
+    // Nominatim results carry no dates, so a "new" search cannot be answered from them.
+    const value = { places, source, newOnly: onlyNew, datesUnavailable: onlyNew && source === 'nominatim', retrievedAt: new Date().toISOString() };
     // An empty list from the fallback is not trustworthy enough to cache; Overpass answers are.
     if (places.length || source === 'overpass') cacheSet(key, value, PLACES_TTL_MS);
     return value;

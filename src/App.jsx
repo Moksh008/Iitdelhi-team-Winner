@@ -115,6 +115,12 @@ export default function App() {
   // A message shared to Satark from WhatsApp, SMS, e-mail... ("Check with Satark")
   // opens the message check on the Calls tab and is checked straight away.
   const [shared, setShared] = useState(null);
+  // A place request found in a checked message ("pharmacies near Sector 17") opens the Nearby tab.
+  const [nearbyRequest, setNearbyRequest] = useState(null);
+  const findPlaces = useCallback((intent) => {
+    setNearbyRequest({ intent, at: Date.now() });
+    setTab('nearby');
+  }, []);
   const takeShared = useCallback(() => {
     if (!isNativeApp) return;
     SatarkNative.takeSharedText()
@@ -165,7 +171,7 @@ export default function App() {
           <DashboardScreen active={!alert && tab === 'home'} onNavigate={setTab} onEmergency={openChecklist} />
         </div>
         <div className="screen" hidden={Boolean(alert) || tab !== 'calls'}>
-          <HomeScreen engine={engineRef.current} onAlert={setAlert} onCritical={reportCritical} shared={shared} />
+          <HomeScreen engine={engineRef.current} onAlert={setAlert} onCritical={reportCritical} shared={shared} onFindPlaces={findPlaces} />
         </div>
         <div className="screen" hidden={Boolean(alert) || tab !== 'nearby'}>
           {callPlace ? (
@@ -175,7 +181,7 @@ export default function App() {
           ) : (
             <p className="muted" id="nearby-call-place">
               No place has been mentioned in a call yet. When a caller names a place, it appears here automatically.
-              You can also type one to check a caller&apos;s claim.
+              You can also type one to check a caller&apos;s claim, or ask for places, e.g. “new cafes in Patiala” or “pharmacies near Sector 17, Chandigarh”.
             </p>
           )}
           <NearbyHelpPanel
@@ -183,6 +189,7 @@ export default function App() {
             initialQuery={callPlace?.text || ''}
             autoSearch={Boolean(callPlace)}
             fallbackQueries={callCity}
+            request={nearbyRequest}
           />
         </div>
         <div className="screen" hidden={Boolean(alert) || tab !== 'protect'}>

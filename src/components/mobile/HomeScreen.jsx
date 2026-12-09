@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, Link2, Mic, ShieldAlert, Square } from 'lucide-react';
+import { AlertTriangle, Link2, MapPin, Mic, ShieldAlert, Square } from 'lucide-react';
 import { SatarkNative, isNativeApp } from '../../native/satarkNative';
 import RecordingCheck from './RecordingCheck';
 import CallerCheckCard from './CallerCheckCard';
 import RuleResult from './RuleResult';
 import { extractLinks, REASON_TEXT } from '../../engine/linkRules';
 import { findTriggerStatement } from '../../engine/localAnalyzer';
+import { detectPlaceIntent } from '../../engine/placeIntent';
 import { checkLink } from '../../services/linkCheck';
 import { recordSecurityEvent } from '../../services/securityEvents';
 
@@ -14,7 +15,7 @@ import { recordSecurityEvent } from '../../services/securityEvents';
  * check a recording, and check a pasted message (its words and its links) with
  * the same local rules. Nothing here leaves the phone.
  */
-export default function HomeScreen({ engine, onAlert, onCritical, shared }) {
+export default function HomeScreen({ engine, onAlert, onCritical, shared, onFindPlaces }) {
   const [live, setLive] = useState(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
@@ -22,6 +23,8 @@ export default function HomeScreen({ engine, onAlert, onCritical, shared }) {
   const [result, setResult] = useState(null);
   const [links, setLinks] = useState(null);
   const [fromShare, setFromShare] = useState(false);
+  // "pharmacies near Sector 17": offered as a map search, never for a message that looks like a scam.
+  const [placeRequest, setPlaceRequest] = useState(null);
 
   useEffect(() => {
     let listener;
@@ -78,6 +81,7 @@ export default function HomeScreen({ engine, onAlert, onCritical, shared }) {
     const trigger = analysis.indicators.length > 0 ? findTriggerStatement(text) : '';
     const checked = { ...analysis, transcript_excerpt: text, trigger };
     setResult(checked);
+    setPlaceRequest(analysis.action_tier > 0 ? null : detectPlaceIntent(text));
     onCritical?.(text, checked);
     if (analysis.action_tier > 0) {
       recordSecurityEvent({ kind: 'scam_message', title: `Scam message: ${analysis.title}`, detail: trigger ? `Triggered by: “${trigger}”` : text.slice(0, 160) });
@@ -99,6 +103,7 @@ export default function HomeScreen({ engine, onAlert, onCritical, shared }) {
     setResult(null);
     setLinks(null);
     setFromShare(false);
+    setPlaceRequest(null);
   };
 
   // A message shared from another app: show it and check it straight away.
@@ -208,7 +213,7 @@ export default function HomeScreen({ engine, onAlert, onCritical, shared }) {
             id="message-input"
             className="textarea"
             value={message}
-            onChange={event => { setMessage(event.target.value); setResult(null); setLinks(null); setFromShare(false); }}
+            onChange={event => { setMessage(event.target.value); setResult(null); setLinks(null); setFromShare(false); setPlaceRequest(null); }}
             placeholder="e.g. Your KYC is pending, share the OTP or your account will be blocked"
           />
         </div>
@@ -228,7 +233,12 @@ export default function HomeScreen({ engine, onAlert, onCritical, shared }) {
             </div>
           </div>
         )}
-        <RuleResult result={result} onAlert={onAlert} idPrefix="check" hideSafe={dangerousLinks.length > 0} />
+        {placeRequest && onFindPlaces && (
+          <button type="button" className="btn btn-secondary btn-block" id="btn-find-places" onClick={() => onFindPlaces(placeRequest)}>
+            <MapPin size={16} /> Show {placeRequest.wantsNew && placeRequest.categoryId !== 'new' ? 'new ' : ''}{placeRequest.label}{placeRequest.place ? ` near ${placeRequest.place}` : ''} on the map
+          </button>
+        )}
+        <RuleResult result={result} onAlert={onAlert} idPrefix="check" hideSafe={dangerousLinks.length > 0 || Boolean(placeRequest)} />
         {Array.isArray(links) && links.length > dangerousLinks.length && (
           <ul className="list" id="check-links">
             {links.filter(link => !link.blocked).map(link => (

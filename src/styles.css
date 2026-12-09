@@ -1040,3 +1040,31 @@ a {
 .tip-nav > .btn-primary {
   flex: 1 1 auto;
 }
+
+/* Nearby places: filters, badges and card actions. */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.place-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.place-actions .btn {
+  padding: 6px 10px;
+  min-height: 0;
+  font-size: 0.85rem;
+}

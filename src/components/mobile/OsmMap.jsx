@@ -7,12 +7,32 @@ import 'leaflet/dist/leaflet.css';
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
 
-/** Interactive map of the search centre and up to five places. */
+const MARKER = { radius: 7, color: '#c62828' };
+const SELECTED = { radius: 9, color: '#b45309' };
+
+/** Popup content built from text nodes only: OSM names and tags are public, untrusted input. */
+function popupFor(place, index) {
+  const box = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = `${index + 1}. ${place.name}`;
+  box.appendChild(title);
+  [place.type, `${place.distanceKm} km away`, place.address].filter(Boolean).forEach(text => {
+    const line = document.createElement('div');
+    line.textContent = text;
+    box.appendChild(line);
+  });
+  return box;
+}
+
+/** Interactive map of the search centre and the places found. */
 export default function OsmMap({ center, places, selectedId, onSelect }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const layerRef = useRef(null);
   const [tilesFailing, setTilesFailing] = useState(false);
+  const markersRef = useRef(new Map());
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = onSelect;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return undefined;
@@ -45,21 +65,19 @@ export default function OsmMap({ center, places, selectedId, onSelect }) {
     const layer = layerRef.current;
     if (!map || !layer || !center) return;
     layer.clearLayers();
+    markersRef.current = new Map();
     const points = [[center.lat, center.lon]];
     L.circleMarker([center.lat, center.lon], { radius: 8, color: '#1d4ed8', weight: 3, fillOpacity: 0.35 })
       .bindTooltip(center.label || 'Search location')
       .addTo(layer);
     places.forEach((place, index) => {
       points.push([place.lat, place.lon]);
-      L.circleMarker([place.lat, place.lon], {
-        radius: place.id === selectedId ? 9 : 7,
-        color: place.id === selectedId ? '#b45309' : '#c62828',
-        weight: 2,
-        fillOpacity: 0.8,
-      })
+      const marker = L.circleMarker([place.lat, place.lon], { ...MARKER, weight: 2, fillOpacity: 0.8 })
         .bindTooltip(`${index + 1}. ${place.name}`)
-        .on('click', () => onSelect?.(place.id))
+        .bindPopup(popupFor(place, index))
+        .on('click', () => onSelectRef.current?.(place.id))
         .addTo(layer);
+      markersRef.current.set(place.id, marker);
     });
     if (points.length > 1) {
       map.fitBounds(points, { padding: [24, 24], maxZoom: 16, animate: false });
@@ -71,7 +89,19 @@ export default function OsmMap({ center, places, selectedId, onSelect }) {
       if (mapRef.current === map && containerRef.current?.offsetWidth) map.invalidateSize({ animate: false });
     }, 50);
     return () => window.clearTimeout(timer);
-  }, [center, places, selectedId, onSelect]);
+  }, [center, places]);
+
+  // Selecting a place only restyles markers and opens its popup: redrawing would
+  // close the popup and re-zoom the map.
+  useEffect(() => {
+    for (const [id, marker] of markersRef.current) {
+      marker.setStyle(id === selectedId ? SELECTED : MARKER);
+      if (id === selectedId) {
+        marker.bringToFront();
+        if (!marker.isPopupOpen()) marker.openPopup();
+      }
+    }
+  }, [selectedId, places]);
 
   return (
     <div className="nearby">
